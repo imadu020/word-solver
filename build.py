@@ -828,7 +828,7 @@ PAGES["about/index.html"] = page(
     "About Word Solver — A Dictionary Built From Public-Domain Sources",
     "How Word Solver's 181,319-word dictionary was built from ENABLE and public-domain dictionaries, why the 2-letter list is curated, and what the site is not.",
     "/about/", f"""
-<section class="hero"><h1>About <span>Word Solver</span></h1></section>
+<section class="hero"><p class="kicker">About</p><h1>About <span>Word Solver</span></h1></section>
 <section>
 <p>Word Solver exists because the big unscrambler sites got slow: page reloads on every search,
 walls of ads before the answer, and dictionaries padded with words nobody has ever played. This
@@ -851,7 +851,7 @@ PAGES["privacy/index.html"] = page(
     "Privacy — Word Solver",
     "Every search runs in your browser. Your letters are never sent to a server, and there is no account.",
     "/privacy/", """
-<section class="hero"><h1>Privacy</h1></section>
+<section class="hero"><p class="kicker">Privacy</p><h1>Privacy</h1></section>
 <section>
 <p>Every tool on Word Solver runs entirely in your browser: the dictionary is downloaded once as a
 plain text file, and your letters are matched on your own device — they are never typed into a
@@ -864,7 +864,7 @@ may use cookies to show and measure ads.</p>
 </section>""")
 
 PAGES["404.html"] = head("Page not found — Word Solver", "That page is not here.", "/404.html", noindex=True) + """
-<section class="hero"><h1>404 — <span>no such word</span></h1>
+<section class="hero"><p class="kicker">Page not found</p><h1>404 — <span>no such word</span></h1>
 <p class="lede">That page does not exist. The solver does:</p>
 <p><a class="btn" href="/">Open Word Solver</a></p></section>""" + foot()
 
