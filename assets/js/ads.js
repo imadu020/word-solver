@@ -7,11 +7,30 @@
 window.ADS_CONFIG = {
   slots: {
     /* "page-top": "<script>atOptions={'key':'PASTE_728x90_KEY','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_728x90_KEY/invoke.js\"></script>", */
-    /* "page-bottom": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://HOST/21/PASTE_NATIVE_KEY/invoke.js\"></script><div id=\"container-PASTE_NATIVE_KEY\"></div>" */
+    /* "page-bottom": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://HOST/21/PASTE_NATIVE_KEY/invoke.js\"></script><div id=\"container-PASTE_NATIVE_KEY\"></div>", */
+    /* "results-after": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script>", */
+    /* "page-mid": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script>" */
   },
   /* Labelled footer Smartlink goes here when the site's key exists:
      smartlink: "https://HOST/4/PASTE_SMARTLINK_KEY" (rendered in the footer as "Sponsored") */
   smartlink: ""
+};
+/* Genuine-download Smartlink hook (the ScholarPath pattern): when a visitor
+   clicks a REAL download on this site — the My Lists .txt export — the
+   Smartlink opens ONCE per session in a new tab. The download itself is
+   never blocked, delayed, replaced or faked, and this function never
+   throws. It is INERT while ADS_CONFIG.smartlink above is empty: pasting
+   the site's real Smartlink URL into that one constant is the only step
+   that activates it (see CHAIN_OWED.md step 7). */
+window.noteGenuineDownload = function () {
+  try {
+    var url = (window.ADS_CONFIG || {}).smartlink;
+    if (!url) return false;
+    if (window.sessionStorage.getItem("ws-smartlink-shown")) return false;
+    window.sessionStorage.setItem("ws-smartlink-shown", "1");
+    window.open(url, "_blank", "noopener");
+    return true;
+  } catch (e) { return false; }
 };
 (function () {
   var cfg = window.ADS_CONFIG || { slots: {} };

@@ -510,6 +510,10 @@
           a.download = list.name.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() + ".txt";
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          /* Genuine download completed — note it for the once-per-session
+             Smartlink hook in ads.js (inert until the site's real Smartlink
+             URL is pasted into ADS_CONFIG; the download above is untouched). */
+          if (typeof window !== "undefined" && window.noteGenuineDownload) window.noteGenuineDownload();
         });
         deleteBtn.addEventListener("click", function () {
           if (deleteBtn.dataset.armed) { store.deleteList(list.id); render(); }

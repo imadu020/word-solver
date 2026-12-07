@@ -381,6 +381,7 @@ PAGES["index.html"] = page(
   reloads, no waiting, no account.</p>
 </section>
 {tools_block()}
+<div class="ad-slot" data-slot="results-after"></div>
 <section>
   <h2>New: a daily puzzle, and lists that remember your words</h2>
   <div class="cards">
@@ -425,6 +426,7 @@ PAGES["unscrambler/index.html"] = page(
   Use <strong>?</strong> for blank tiles; letters a blank covers score 0, exactly as they should.</p>
 </section>
 {PANELS["unscramble"]}
+<div class="ad-slot" data-slot="results-after"></div>
 <section>
   <h2>How to get the most from the unscrambler</h2>
   <div class="steps">
@@ -448,6 +450,7 @@ PAGES["anagram-solver/index.html"] = page(
   Perfect for word puzzles, name games and the anagram round of any quiz.</p>
 </section>
 {PANELS["anagram"]}
+<div class="ad-slot" data-slot="results-after"></div>
 <section>
   <h2>Unscrambler vs anagram solver — what's the difference?</h2>
   <p>An <a href="/unscrambler/">unscrambler</a> finds every word hiding in your letters, including
@@ -469,6 +472,7 @@ PAGES["wordle-helper/index.html"] = page(
   candidate list shrink — from {len(BY_LEN[5]):,} five-letter words to the handful that still fit.</p>
 </section>
 {PANELS["wordle"]}
+<div class="ad-slot" data-slot="results-after"></div>
 <section>
   <h2>How to use it</h2>
   <div class="steps">
@@ -491,6 +495,7 @@ PAGES["scrabble-word-finder/index.html"] = page(
   filters to find the hooks that turn a good rack into a bingo.</p>
 </section>
 {PANELS["scrabble"]}
+<div class="ad-slot" data-slot="results-after"></div>
 <section>
   <h2>Three habits this finder rewards</h2>
   <div class="steps">
@@ -709,6 +714,7 @@ PAGES["daily-challenge/index.html"] = page(
   <p><button class="btn ghost" type="button" data-daily-reveal>Give up — show the answers</button></p>
   <div data-daily-answers></div>
 </div>
+<div class="ad-slot" data-slot="page-mid"></div>
 <section>
   <h2>How it works</h2>
   <div class="steps">
@@ -741,6 +747,7 @@ PAGES["my-lists/index.html"] = page(
   <p class="small" data-lists-note></p>
   <div data-lists-container></div>
 </div>
+<div class="ad-slot" data-slot="page-mid"></div>
 <section>
   <h2>How saving works</h2>
   <div class="steps">
