@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Word Challenge — One Puzzle a Day From 181,319 Real Words | Word Solver</title>
+<meta name="description" content="A free daily word puzzle: the same 7 letters for everyone, every dictionary word hiding in them to find, a score and a streak kept in your browser. No sign-up.">
+<link rel="canonical" href="https://word-solver.pages.dev/daily-challenge/">
+<meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
+<meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Word Solver">
+<meta property="og:title" content="Daily Word Challenge — One Puzzle a Day From 181,319 Real Words | Word Solver">
+<meta property="og:description" content="A free daily word puzzle: the same 7 letters for everyone, every dictionary word hiding in them to find, a score and a streak kept in your browser. No sign-up.">
+<meta property="og:url" content="https://word-solver.pages.dev/daily-challenge/">
+<meta property="og:image" content="https://word-solver.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily Word Challenge — One Puzzle a Day From 181,319 Real Words | Word Solver">
+<meta name="twitter:description" content="A free daily word puzzle: the same 7 letters for everyone, every dictionary word hiding in them to find, a score and a streak kept in your browser. No sign-up.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"https://word-solver.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Daily Challenge the same puzzle for everyone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The puzzle is generated in your browser from the date and the site's real dictionary (181,319 words), with a seeded generator \u2014 everyone who opens it on the same day gets the same 7 letters and the same answer set. There is no server picking it."}}, {"@type": "Question", "name": "How is my streak counted?", "acceptedAnswer": {"@type": "Answer", "text": "Honestly and locally: the streak is the number of consecutive days you have played, stored only in this browser (localStorage). Play on a different device or clear your site data and it starts again \u2014 nothing is uploaded and there is no account to sync it with."}}, {"@type": "Question", "name": "What counts as a word in the challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Any dictionary word of 3 or more letters that today's 7 letters can make, scored with the standard Scrabble letter values. Finding the full 7-letter word is the big one, but every shorter word adds points too."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daily Word Challenge", "url": "https://word-solver.pages.dev/daily-challenge/", "applicationCategory": "GameApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Word Solver", "item": "https://word-solver.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Daily Word Challenge", "item": "https://word-solver.pages.dev/daily-challenge/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark">W</span>Word<span>Solver</span></a>
+    <nav><a href="/unscrambler/">Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/wordle-helper/">Wordle Helper</a><a href="/scrabble-word-finder/">Scrabble Finder</a><a href="/daily-challenge/">Daily Challenge</a><a href="/my-lists/">My Lists</a><a href="/2-letter-words/">2-Letter Words</a><a href="/scrabble-letter-scores/">Letter Scores</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero">
+  <p class="kicker">Daily Challenge · Free · No sign-up</p>
+  <h1>Today's 7 letters — <span>every word hiding in them</span></h1>
+  <p class="lede">One puzzle a day, the same for everyone, generated from the real 181,319-word
+  dictionary. Find as many words of 3+ letters as you can, chase the full 7-letter word, and keep
+  your streak going. Your progress, score and streak are saved only in this browser.</p>
+</section>
+<div data-daily>
+  <p class="small">Puzzle for <strong data-daily-date>today</strong></p>
+  <p class="dict-status" data-daily-status role="status"></p>
+  <div class="daily-tiles" data-daily-tiles aria-label="Today's letters"></div>
+  <form class="daily-form" data-daily-form autocomplete="off">
+    <input type="text" data-daily-guess maxlength="7" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type a word from these letters" aria-label="Your guess">
+    <button class="btn" type="submit">Add word</button>
+  </form>
+  <p class="daily-msg" data-daily-msg role="status"></p>
+  <p class="daily-progress" data-daily-progress></p>
+  <div class="chips" data-daily-found></div>
+  <p class="daily-streak" data-daily-streak></p>
+  <p><button class="btn ghost" type="button" data-daily-reveal>Give up — show the answers</button></p>
+  <div data-daily-answers></div>
+</div>
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><strong>Same letters, everyone</strong>The date seeds the puzzle, so you and a friend across the world face the identical challenge — compare scores fairly.</div>
+    <div class="step"><strong>Real dictionary, real answers</strong>Every answer is a word in the same 181,319-word dictionary the solvers use — no invented words, no missing ones.</div>
+    <div class="step"><strong>Score as you find</strong>Each word scores its Scrabble letter values. The 7-letter word is worth the most, but the short words add up.</div>
+    <div class="step"><strong>Streak, honestly labelled</strong>Your streak counts consecutive days played and lives only in this browser — clear your site data and it resets. We say so up front.</div>
+  </div>
+</section>
+<section><h2>Common questions</h2><h3>Is the Daily Challenge the same puzzle for everyone?</h3><p>Yes. The puzzle is generated in your browser from the date and the site's real dictionary (181,319 words), with a seeded generator — everyone who opens it on the same day gets the same 7 letters and the same answer set. There is no server picking it.</p><h3>How is my streak counted?</h3><p>Honestly and locally: the streak is the number of consecutive days you have played, stored only in this browser (localStorage). Play on a different device or clear your site data and it starts again — nothing is uploaded and there is no account to sync it with.</p><h3>What counts as a word in the challenge?</h3><p>Any dictionary word of 3 or more letters that today's 7 letters can make, scored with the standard Scrabble letter values. Finding the full 7-letter word is the big one, but every shorter word adds points too.</p></section><section><h2>Related pages</h2><ul class="notes"><li><a href="/my-lists/">My Lists</a></li><li><a href="/about/">About Word Solver</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/unscrambler/">Word Unscrambler</a></li><li><a href="/anagram-solver/">Anagram Solver</a></li></ul></section>
+<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#1e63e9" href="https://draftmint.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>DraftMint</strong><span>Writing tools & word finder — for when the words go in a sentence</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#FF6600" href="https://texttoolshub.pages.dev"><span class="sister-mark">T</span><span class="sister-body"><strong>Text Tools Hub</strong><span>Word counter & text tools</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#FF1744" href="https://playpocket.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>Playpocket</strong><span>200 free browser games — including word games</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 7 December 2026.</p>
+  <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/solver.js" defer></script>
+<script src="/assets/js/extras.js" defer></script>
+</body>
+</html>

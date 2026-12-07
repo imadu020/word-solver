@@ -193,6 +193,10 @@
   }
 
   function chip(r) {
+    // The chip itself still copies on tap (unchanged); a small + button beside
+    // it lets the visitor save the word to a list (handled in extras.js).
+    var wrap = document.createElement("span");
+    wrap.className = "chip-wrap";
     var b = document.createElement("button");
     b.className = "chip";
     b.type = "button";
@@ -210,7 +214,15 @@
       b.classList.add("copied");
       setTimeout(function () { b.classList.remove("copied"); }, 700);
     });
-    return b;
+    var save = document.createElement("button");
+    save.className = "chip-save";
+    save.type = "button";
+    save.textContent = "+";
+    save.title = "Save “" + r.word + "” to a list";
+    save.setAttribute("aria-label", "Save " + r.word + " to a list");
+    save.setAttribute("data-word", r.word);
+    wrap.appendChild(b); wrap.appendChild(save);
+    return wrap;
   }
 
   function runLetters(root) {

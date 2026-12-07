@@ -1,8 +1,8 @@
 /* Word Solver service worker — makes the site work offline after first load.
    Pages: network-first (fresh content wins). Dictionary + static assets:
    cache-first (they change rarely; bump VERSION to invalidate). */
-var VERSION = "ws-v1";
-var CORE = ["/assets/data/words.txt", "/assets/css/style.css", "/assets/js/solver.js", "/assets/js/ads.js", "/assets/img/favicon.svg"];
+var VERSION = "ws-v2";
+var CORE = ["/assets/data/words.txt", "/assets/css/style.css", "/assets/js/solver.js", "/assets/js/extras.js", "/assets/js/ads.js", "/assets/img/favicon.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

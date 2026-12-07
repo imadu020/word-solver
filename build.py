@@ -31,6 +31,7 @@ def score(w, table=SCRABBLE):
 
 NAV = [("Unscrambler", "/unscrambler/"), ("Anagram Solver", "/anagram-solver/"),
        ("Wordle Helper", "/wordle-helper/"), ("Scrabble Finder", "/scrabble-word-finder/"),
+       ("Daily Challenge", "/daily-challenge/"), ("My Lists", "/my-lists/"),
        ("2-Letter Words", "/2-letter-words/"), ("Letter Scores", "/scrabble-letter-scores/")]
 
 DISCLAIMER = ("Word Solver is a free word-game helper. Its dictionary is built from public-domain "
@@ -190,6 +191,7 @@ def foot():
 </footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/solver.js" defer></script>
+<script src="/assets/js/extras.js" defer></script>
 </body>
 </html>
 """
@@ -379,6 +381,13 @@ PAGES["index.html"] = page(
   reloads, no waiting, no account.</p>
 </section>
 {tools_block()}
+<section>
+  <h2>New: a daily puzzle, and lists that remember your words</h2>
+  <div class="cards">
+    <a class="card" href="/daily-challenge/"><span class="card-title">Daily Challenge</span><span class="card-ex">One seeded puzzle a day from the real {COUNT_FMT}-word dictionary — the same 7 letters for everyone. Find every word hiding in them and keep your streak alive.</span><span class="card-go">Play today's puzzle →</span></a>
+    <a class="card" href="/my-lists/"><span class="card-title">My Lists</span><span class="card-ex">Tap the + on any word in the results above to save it to a named list — your Q-words, your bingos, your study set. Lists live in your browser, free, no account, and export as plain text.</span><span class="card-go">Open My Lists →</span></a>
+  </div>
+</section>
 <section>
   <h2>Why players switch to this one</h2>
   <div class="steps">
@@ -659,6 +668,92 @@ def _letter_pages(kind):
 PAGES.update(_letter_pages("starting"))
 PAGES.update(_letter_pages("ending"))
 
+# ------------------------------------------------------------ daily challenge + my lists
+_daily_faqs = [
+    ("Is the Daily Challenge the same puzzle for everyone?",
+     "Yes. The puzzle is generated in your browser from the date and the site's real dictionary "
+     f"({COUNT_FMT} words), with a seeded generator — everyone who opens it on the same day gets "
+     "the same 7 letters and the same answer set. There is no server picking it."),
+    ("How is my streak counted?",
+     "Honestly and locally: the streak is the number of consecutive days you have played, stored "
+     "only in this browser (localStorage). Play on a different device or clear your site data and "
+     "it starts again — nothing is uploaded and there is no account to sync it with."),
+    ("What counts as a word in the challenge?",
+     "Any dictionary word of 3 or more letters that today's 7 letters can make, scored with the "
+     "standard Scrabble letter values. Finding the full 7-letter word is the big one, but every "
+     "shorter word adds points too."),
+]
+PAGES["daily-challenge/index.html"] = page(
+    "Daily Word Challenge — One Puzzle a Day From 181,319 Real Words | Word Solver",
+    "A free daily word puzzle: the same 7 letters for everyone, every dictionary word hiding in them to find, a score and a streak kept in your browser. No sign-up.",
+    "/daily-challenge/", f"""
+<section class="hero">
+  <p class="kicker">Daily Challenge · Free · No sign-up</p>
+  <h1>Today's 7 letters — <span>every word hiding in them</span></h1>
+  <p class="lede">One puzzle a day, the same for everyone, generated from the real {COUNT_FMT}-word
+  dictionary. Find as many words of 3+ letters as you can, chase the full 7-letter word, and keep
+  your streak going. Your progress, score and streak are saved only in this browser.</p>
+</section>
+<div data-daily>
+  <p class="small">Puzzle for <strong data-daily-date>today</strong></p>
+  <p class="dict-status" data-daily-status role="status"></p>
+  <div class="daily-tiles" data-daily-tiles aria-label="Today's letters"></div>
+  <form class="daily-form" data-daily-form autocomplete="off">
+    <input type="text" data-daily-guess maxlength="7" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type a word from these letters" aria-label="Your guess">
+    <button class="btn" type="submit">Add word</button>
+  </form>
+  <p class="daily-msg" data-daily-msg role="status"></p>
+  <p class="daily-progress" data-daily-progress></p>
+  <div class="chips" data-daily-found></div>
+  <p class="daily-streak" data-daily-streak></p>
+  <p><button class="btn ghost" type="button" data-daily-reveal>Give up — show the answers</button></p>
+  <div data-daily-answers></div>
+</div>
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><strong>Same letters, everyone</strong>The date seeds the puzzle, so you and a friend across the world face the identical challenge — compare scores fairly.</div>
+    <div class="step"><strong>Real dictionary, real answers</strong>Every answer is a word in the same {COUNT_FMT}-word dictionary the solvers use — no invented words, no missing ones.</div>
+    <div class="step"><strong>Score as you find</strong>Each word scores its Scrabble letter values. The 7-letter word is worth the most, but the short words add up.</div>
+    <div class="step"><strong>Streak, honestly labelled</strong>Your streak counts consecutive days played and lives only in this browser — clear your site data and it resets. We say so up front.</div>
+  </div>
+</section>
+<section><h2>Common questions</h2>{faq_html(_daily_faqs)}</section>""",
+    faq_ld(_daily_faqs) + app_ld("Daily Word Challenge", "/daily-challenge/"))
+
+PAGES["my-lists/index.html"] = page(
+    "My Lists — Your Saved Words | Word Solver",
+    "Save words from any Word Solver result into named lists in your browser: create, rename and delete lists, add and remove words, and export any list as plain text. Free, no account.",
+    "/my-lists/", f"""
+<section class="hero">
+  <p class="kicker">Saved Words · Free · No sign-up</p>
+  <h1>My Lists — <span>the words you found, kept</span></h1>
+  <p class="lede">Found a word worth remembering? Tap the <strong>+</strong> button beside any word
+  in the solver results and save it here — your Q-without-U set, your bingo stems, your study list.
+  Lists are stored only in this browser (localStorage): no account, nothing uploaded, and you can
+  export any list as a plain-text file whenever you like.</p>
+</section>
+<div data-my-lists>
+  <form class="list-create-form" data-list-create autocomplete="off">
+    <input type="text" data-list-name maxlength="60" placeholder="New list name — e.g. Q words" aria-label="New list name">
+    <button class="btn" type="submit">Create list</button>
+  </form>
+  <p class="small" data-lists-note></p>
+  <div data-lists-container></div>
+</div>
+<section>
+  <h2>How saving works</h2>
+  <div class="steps">
+    <div class="step"><strong>1 · Solve as usual</strong>Run the <a href="/unscrambler/">unscrambler</a>, <a href="/anagram-solver/">anagram solver</a>, <a href="/wordle-helper/">Wordle helper</a> or <a href="/scrabble-word-finder/">Scrabble finder</a> — every result word now carries a + button.</div>
+    <div class="step"><strong>2 · Tap + and pick a list</strong>Choose an existing list or create a new one on the spot. The word is saved instantly, in this browser only.</div>
+    <div class="step"><strong>3 · Manage them here</strong>Rename or delete lists, remove words one by one, add words by hand, and see each word's Scrabble score.</div>
+    <div class="step"><strong>4 · Export as text</strong>One tap downloads the list as a plain .txt file — the list name, then one word per line — for printing, studying or sharing.</div>
+  </div>
+  <p class="small">Honest limitation: because lists live in your browser's local storage, they do
+  not follow you to another device or browser, and clearing this site's data deletes them. Export
+  anything you want to keep permanently.</p>
+</section>""", app_ld("My Lists — Word Solver", "/my-lists/"))
+
 # ------------------------------------------------------------ about / privacy / 404
 PAGES["about/index.html"] = page(
     "About Word Solver — A Dictionary Built From Public-Domain Sources",
@@ -691,7 +786,9 @@ PAGES["privacy/index.html"] = page(
 <section>
 <p>Every tool on Word Solver runs entirely in your browser: the dictionary is downloaded once as a
 plain text file, and your letters are matched on your own device — they are never typed into a
-server, logged, or shared. A small service worker caches the dictionary and pages on your device so
+server, logged, or shared. Two features keep data on your device only: saved word lists (My Lists)
+and the Daily Challenge streak are stored in your browser's local storage, never sent anywhere,
+and are deleted if you clear this site's data. A small service worker caches the dictionary and pages on your device so
 the site works offline; you can clear it any time with your browser's site-data controls. There is
 no account and we ask for no personal details. This site shows ads served by Adsterra; ad partners
 may use cookies to show and measure ads.</p>
