@@ -59,12 +59,16 @@
 <label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
 <label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
 <label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
 <label class="fld">Length
   <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
 </label>
 </div>
+    
     <p class="tool-hint">Every word your letters can make, longest first. Results appear as you type.</p>
+    <div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div></div><div data-panel="anagram" hidden><div class="tool" data-tool data-mode="anagram">
@@ -78,9 +82,20 @@
     <option value="wwf">Words With Friends</option>
   </select>
 </label></div>
+    <div class="filters">
+<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
+<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
+<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
+<label class="fld">Length
+  <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
+</label>
+</div>
     
-    <p class="tool-hint">Exact anagrams only — every letter used, nothing left over.</p>
+    <p class="tool-hint">Exact anagrams only — every letter used, nothing left over. The filters still apply on top.</p>
+    <div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div></div><div data-panel="wordle" hidden><div class="tool" data-tool data-mode="wordle">
@@ -91,8 +106,19 @@
       <label class="fld">Must contain (yellow letters) <input type="text" data-include maxlength="5" autocomplete="off" placeholder="e.g. ar"></label>
       <label class="fld">Not in the word (grey letters) <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe"></label>
     </div>
-    <p class="tool-hint">Candidates update as you type. A letter you mark green or yellow is never treated as grey — exactly how Wordle feedback works.</p>
+    <div class="filters">
+<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
+<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
+<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
+<label class="fld">Length
+  <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
+</label>
+</div>
+    <p class="tool-hint">Candidates update as you type. A letter you mark green or yellow is never treated as grey — exactly how Wordle feedback works. The extra filters below narrow the same candidate list further.</p>
+    <div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div></div><div data-panel="scrabble" hidden><div class="tool" data-tool data-mode="scrabble">
@@ -110,12 +136,23 @@
 <label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
 <label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
 <label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
 <label class="fld">Length
   <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
 </label>
 </div>
-    <p class="tool-hint">Built for the board: add the letters already on the board in Starts with / Ends with / Contains to hook your rack onto them.</p>
+    <div class="board-block">
+<label class="board-toggle"><input type="checkbox" data-board-toggle> Board mode — premium squares (DL / TL / DW / TW)</label>
+<div class="board-wrap" data-board-wrap hidden>
+<p class="tool-hint">One row of the board, squares 1–15 — your word is laid from square 1. Type a letter in a square when that tile is already on the board: it scores face value and earns no premium, exactly as in the real game. Mark the premium under each square your new tiles will land on, and results are ranked by the true board score — letter premiums, word multipliers stacked, blanks worth 0, and the 50-point bingo when you play all 7 tiles of a 7-tile rack.</p>
+<div class="board-row" data-board-row></div>
+<button type="button" class="btn ghost board-clear" data-board-clear>Clear board</button>
+</div>
+</div>
+    <p class="tool-hint">Built for the board: add the letters already on the board in Starts with / Ends with / Contains to hook your rack onto them — or switch on Board mode above and rank by the true score with premium squares.</p>
+    <div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div></div></div>
@@ -145,6 +182,8 @@
     <div class="step"><strong>Blanks done honestly</strong>Type ? for a blank tile. Words that spend your blank are found — and the letter it covers scores 0, so the score you see is the score you get.</div>
     <div class="step"><strong>A dictionary with no padding</strong>181,319 words: the complete ENABLE game dictionary plus attested extras. The famous short words — QI, QAT, ZA, JO, ZO — are all here.</div>
     <div class="step"><strong>Private by design</strong>Your letters never leave your device. There is no server search to log them — after the first load it even works offline.</div>
+    <div class="step"><strong>Board-aware Scrabble scores</strong>The finder's Board mode marks premium squares (DL/TL/DW/TW) on a board row and ranks plays by the true score — multipliers, blanks and the 50-point bingo included.</div>
+    <div class="step"><strong>Every search is a link</strong>Letters, filters and board are written into the URL as you type — copy the link and the exact search opens for whoever you send it to. Under every result you will also see how long the search actually took on your device.</div>
   </div>
 </section>
 <section class="sec">

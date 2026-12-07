@@ -124,6 +124,27 @@ ul.notes li{margin:.45em 0}
   text-transform:uppercase;border:1.5px solid var(--tile-line);border-radius:var(--r-s);color:var(--ink);
   background:linear-gradient(180deg,#fbf5e2,var(--tile));box-shadow:0 3px 0 var(--brand-deep)}
 .wordle-boxes input:focus{outline:none;border-color:var(--accent);background:#fff}
+/* ---- share links, honest speed line, board mode ---- */
+.share-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.share-btn{padding:8px 16px;font-size:.92rem}
+.share-note{font-size:.9rem;font-weight:600;color:var(--brand-ink);word-break:break-all}
+.speed-line{font-weight:600;color:var(--brand-ink);min-height:1.2em;margin:.2em 0}
+.board-block{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.board-toggle{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--brand-ink);cursor:pointer;font-size:.98rem}
+.board-toggle input{width:19px;height:19px;accent-color:var(--brand)}
+.board-row{display:flex;gap:4px;overflow-x:auto;padding:8px 2px}
+.board-cell{display:flex;flex-direction:column;gap:3px;flex:0 0 auto;width:52px}
+.board-cell input{width:52px;height:44px;text-align:center;font-size:1.15rem;font-weight:800;text-transform:uppercase;
+  border:1.5px solid var(--tile-line);border-radius:8px;color:var(--ink);font-family:inherit;
+  background:linear-gradient(180deg,#fbf5e2,var(--tile));box-shadow:0 2px 0 var(--brand-deep)}
+.board-cell input:focus{outline:none;border-color:var(--accent);background:#fff}
+.board-cell select{width:52px;font-size:.72rem;font-weight:700;padding:3px 1px;border:1.5px solid var(--line);
+  border-radius:6px;font-family:inherit;background:#fff;color:var(--ink)}
+.board-cell select.mult-DL{background:#cfe4ff}
+.board-cell select.mult-TL{background:#8fb8ec}
+.board-cell select.mult-DW{background:#f4ccd6}
+.board-cell select.mult-TW{background:#d84a4a;color:#fff}
+.board-clear{padding:7px 14px;font-size:.88rem;margin-top:4px}
 .results{margin-top:10px}
 .result-count{font-weight:700;color:var(--brand-ink)}
 .no-results{background:var(--tint-2);border-radius:var(--r-s);padding:12px 16px}

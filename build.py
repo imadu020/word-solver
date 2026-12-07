@@ -255,12 +255,26 @@ def _filters(with_len):
 <label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
 <label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
 <label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
 {len_sel}
 </div>"""
 
 
-def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=True):
+SHARE_ROW = """<div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>"""
+
+BOARD_BLOCK = """<div class="board-block">
+<label class="board-toggle"><input type="checkbox" data-board-toggle> Board mode — premium squares (DL / TL / DW / TW)</label>
+<div class="board-wrap" data-board-wrap hidden>
+<p class="tool-hint">One row of the board, squares 1–15 — your word is laid from square 1. Type a letter in a square when that tile is already on the board: it scores face value and earns no premium, exactly as in the real game. Mark the premium under each square your new tiles will land on, and results are ranked by the true board score — letter premiums, word multipliers stacked, blanks worth 0, and the 50-point bingo when you play all 7 tiles of a 7-tile rack.</p>
+<div class="board-row" data-board-row></div>
+<button type="button" class="btn ghost board-clear" data-board-clear>Clear board</button>
+</div>
+</div>"""
+
+
+def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=True, board=False):
     filters = _filters(with_len) if with_filters else ""
+    board_block = BOARD_BLOCK if board else ""
     return f"""<div class="tool" data-tool data-mode="{mode}">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">{label}
@@ -268,8 +282,11 @@ def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=T
     </label>
     <div class="tool-row">{_game_select()}</div>
     {filters}
+    {board_block}
     <p class="tool-hint">{hint}</p>
+    {SHARE_ROW}
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div>"""
@@ -285,8 +302,11 @@ def wordle_panel():
       <label class="fld">Must contain (yellow letters) <input type="text" data-include maxlength="5" autocomplete="off" placeholder="e.g. ar"></label>
       <label class="fld">Not in the word (grey letters) <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe"></label>
     </div>
-    <p class="tool-hint">Candidates update as you type. A letter you mark green or yellow is never treated as grey — exactly how Wordle feedback works.</p>
+    {_filters(True)}
+    <p class="tool-hint">Candidates update as you type. A letter you mark green or yellow is never treated as grey — exactly how Wordle feedback works. The extra filters below narrow the same candidate list further.</p>
+    {SHARE_ROW}
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div>"""
@@ -324,10 +344,10 @@ PANELS = {
     "unscramble": letters_panel("unscramble", "Your letters", "e.g. tcaer? (use ? for a blank tile)",
                                 "Every word your letters can make, longest first. Results appear as you type.", with_len=True),
     "anagram": letters_panel("anagram", "Letters to rearrange", "e.g. listen",
-                             "Exact anagrams only — every letter used, nothing left over.", with_filters=False),
+                             "Exact anagrams only — every letter used, nothing left over. The filters still apply on top.", with_len=True),
     "wordle": wordle_panel(),
     "scrabble": letters_panel("scrabble", "Your rack", "e.g. aeimrst?",
-                              "Built for the board: add the letters already on the board in Starts with / Ends with / Contains to hook your rack onto them.", with_len=True),
+                              "Built for the board: add the letters already on the board in Starts with / Ends with / Contains to hook your rack onto them — or switch on Board mode above and rank by the true score with premium squares.", with_len=True, board=True),
 }
 
 TABS = [("unscramble", "Unscrambler"), ("anagram", "Anagram Solver"),
@@ -424,6 +444,8 @@ PAGES["index.html"] = page(
     <div class="step"><strong>Blanks done honestly</strong>Type ? for a blank tile. Words that spend your blank are found — and the letter it covers scores 0, so the score you see is the score you get.</div>
     <div class="step"><strong>A dictionary with no padding</strong>{COUNT_FMT} words: the complete ENABLE game dictionary plus attested extras. The famous short words — QI, QAT, ZA, JO, ZO — are all here.</div>
     <div class="step"><strong>Private by design</strong>Your letters never leave your device. There is no server search to log them — after the first load it even works offline.</div>
+    <div class="step"><strong>Board-aware Scrabble scores</strong>The finder's Board mode marks premium squares (DL/TL/DW/TW) on a board row and ranks plays by the true score — multipliers, blanks and the 50-point bingo included.</div>
+    <div class="step"><strong>Every search is a link</strong>Letters, filters and board are written into the URL as you type — copy the link and the exact search opens for whoever you send it to. Under every result you will also see how long the search actually took on your device.</div>
   </div>
 </section>
 <section class="sec">
@@ -541,6 +563,8 @@ PAGES["scrabble-word-finder/index.html"] = page(
     <div class="step"><strong>Respect the blanks</strong>A blank is worth about 25 points of flexibility. The finder shows what it buys you; spend it on bingos, not 12-point words.</div>
     <div class="step"><strong>Learn the 2-letter words</strong>All {len(BY_LEN[2])} of them are <a href="/2-letter-words/">on one page</a> — they are how tight boards get opened.</div>
     <div class="step"><strong>Check the Q without U</strong>QI, QAT, QAID, QOPH and more are real plays — the <a href="/scrabble-letter-scores/">letter scores page</a> lists the best of them.</div>
+    <div class="step"><strong>Play the board, not just the rack</strong>Switch on Board mode in the finder, mark the DL/TL/DW/TW squares your word will cross, and every play is re-ranked by its true board score — a 20-point word on a triple-word square beats a 30-point word on plain tiles.</div>
+    <div class="step"><strong>Share the exact search</strong>Every search writes itself into the page link — copy it and whoever opens it sees the same rack, filters and board, restored exactly.</div>
   </div>
   <p class="small">Scrabble is a trademark of Hasbro (US/Canada) and Mattel (elsewhere); Words With Friends is a trademark of Zynga. This is an independent helper, not affiliated with any of them.</p>
 </section>

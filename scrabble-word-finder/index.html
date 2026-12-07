@@ -56,12 +56,23 @@
 <label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
 <label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
 <label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
 <label class="fld">Length
   <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
 </label>
 </div>
-    <p class="tool-hint">Built for the board: add the letters already on the board in Starts with / Ends with / Contains to hook your rack onto them.</p>
+    <div class="board-block">
+<label class="board-toggle"><input type="checkbox" data-board-toggle> Board mode — premium squares (DL / TL / DW / TW)</label>
+<div class="board-wrap" data-board-wrap hidden>
+<p class="tool-hint">One row of the board, squares 1–15 — your word is laid from square 1. Type a letter in a square when that tile is already on the board: it scores face value and earns no premium, exactly as in the real game. Mark the premium under each square your new tiles will land on, and results are ranked by the true board score — letter premiums, word multipliers stacked, blanks worth 0, and the 50-point bingo when you play all 7 tiles of a 7-tile rack.</p>
+<div class="board-row" data-board-row></div>
+<button type="button" class="btn ghost board-clear" data-board-clear>Clear board</button>
+</div>
+</div>
+    <p class="tool-hint">Built for the board: add the letters already on the board in Starts with / Ends with / Contains to hook your rack onto them — or switch on Board mode above and rank by the true score with premium squares.</p>
+    <div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div>
@@ -73,6 +84,8 @@
     <div class="step"><strong>Respect the blanks</strong>A blank is worth about 25 points of flexibility. The finder shows what it buys you; spend it on bingos, not 12-point words.</div>
     <div class="step"><strong>Learn the 2-letter words</strong>All 122 of them are <a href="/2-letter-words/">on one page</a> — they are how tight boards get opened.</div>
     <div class="step"><strong>Check the Q without U</strong>QI, QAT, QAID, QOPH and more are real plays — the <a href="/scrabble-letter-scores/">letter scores page</a> lists the best of them.</div>
+    <div class="step"><strong>Play the board, not just the rack</strong>Switch on Board mode in the finder, mark the DL/TL/DW/TW squares your word will cross, and every play is re-ranked by its true board score — a 20-point word on a triple-word square beats a 30-point word on plain tiles.</div>
+    <div class="step"><strong>Share the exact search</strong>Every search writes itself into the page link — copy it and whoever opens it sees the same rack, filters and board, restored exactly.</div>
   </div>
   <p class="small">Scrabble is a trademark of Hasbro (US/Canada) and Mattel (elsewhere); Words With Friends is a trademark of Zynga. This is an independent helper, not affiliated with any of them.</p>
 </section>

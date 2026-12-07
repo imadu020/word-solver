@@ -1,8 +1,9 @@
 /* Word Solver — engine + UI. Everything runs in the browser; the dictionary
    (assets/data/words.txt, 181,319 words — see DICTIONARY.md) is fetched once,
    then every search is instant and offline-capable.
-   The pure engine (loadDictionary / unscramble / wordleFilter / scoreWord)
-   is exported for Node so tests/engine.test.mjs can verify it headlessly. */
+   The pure engine (loadDictionary / unscramble / wordleFilter / scoreWord /
+   boardSearch / scorePlay / buildQuery / parseQuery / speedLine) is exported
+   for Node so the tests can verify it headlessly. */
 (function (global) {
   "use strict";
 
@@ -14,6 +15,47 @@
     var t = TABLES[game] || SCRABBLE, s = 0;
     for (var i = 0; i < word.length; i++) s += t[word[i]] || 0;
     return s;
+  }
+
+  /* Pattern with wildcards: '.' '_' '*' each match any single letter, every
+     other character must match exactly, and lengths must be equal. */
+  function patternMatch(word, pattern) {
+    if (!pattern || pattern.length !== word.length) return false;
+    for (var i = 0; i < pattern.length; i++) {
+      var c = pattern[i];
+      if (c === "." || c === "_" || c === "*") continue;
+      if (c !== word[i]) return false;
+    }
+    return true;
+  }
+
+  function cleanPattern(p) {
+    return (p || "").toLowerCase().replace(/[^a-z._*]/g, "");
+  }
+
+  /* The combined filters shared by every solver: length, starts-with,
+     ends-with, contains, pattern-with-wildcards. Returns true if the word
+     passes every filter that is set. */
+  function passesFilters(word, opts) {
+    if (!opts) return true;
+    if (opts.length && word.length !== opts.length) return false;
+    if (opts.starts && word.indexOf(opts.starts) !== 0) return false;
+    if (opts.ends && word.slice(word.length - opts.ends.length) !== opts.ends) return false;
+    if (opts.contains && word.indexOf(opts.contains) === -1) return false;
+    if (opts.pattern && !patternMatch(word, opts.pattern)) return false;
+    return true;
+  }
+
+  function cleanFilters(opts) {
+    opts = opts || {};
+    var out = {
+      starts: (opts.starts || "").toLowerCase().replace(/[^a-z]/g, ""),
+      ends: (opts.ends || "").toLowerCase().replace(/[^a-z]/g, ""),
+      contains: (opts.contains || "").toLowerCase().replace(/[^a-z]/g, ""),
+      pattern: cleanPattern(opts.pattern),
+      length: opts.length ? parseInt(opts.length, 10) || 0 : 0
+    };
+    return out;
   }
 
   /* ---------------- dictionary store ---------------- */
@@ -49,7 +91,7 @@
   }
 
   /* Unscramble / anagram / scrabble-finder core.
-     opts: { exactLength:bool, starts, ends, contains, game, limitPerLen }
+     opts: { exactLength:bool, starts, ends, contains, pattern, length, game }
      letters may contain '?' wildcards (blank tiles, worth 0). */
   function unscramble(letters, opts) {
     if (!DICT) throw new Error("dictionary not loaded");
@@ -63,8 +105,11 @@
     var rack = letterCounts(rackStr);
     var maxLen = opts.exactLength ? rackStr.length + wild : Math.min(15, rackStr.length + wild);
     var minLen = opts.exactLength ? maxLen : 2;
-    var starts = (opts.starts || "").toLowerCase(), ends = (opts.ends || "").toLowerCase(),
-        contains = (opts.contains || "").toLowerCase();
+    var filters = cleanFilters(opts);
+    if (filters.length) {
+      if (filters.length < minLen || filters.length > maxLen) return [];
+      maxLen = minLen = filters.length;
+    }
     var results = [];
     for (var len = maxLen; len >= minLen; len--) {
       var bucket = DICT.byLen[len];
@@ -78,9 +123,7 @@
         }
         if (deficit > wild) continue;
         var word = bucket[j];
-        if (starts && word.indexOf(starts) !== 0) continue;
-        if (ends && word.slice(word.length - ends.length) !== ends) continue;
-        if (contains && word.indexOf(contains) === -1) continue;
+        if (!passesFilters(word, filters)) continue;
         // Score: letters covered by blanks score 0 -> value * min(need, have)
         var t = TABLES[game] || SCRABBLE, sc = 0;
         for (var m = 0; m < 26; m++) {
@@ -97,9 +140,13 @@
 
   /* Wordle helper: pattern = 5 chars, '_' or '.' for unknown.
      include = letters that must be present; exclude = letters that must not
-     (a letter in pattern/include is never excluded). */
-  function wordleFilter(pattern, include, exclude) {
+     (a letter in pattern/include is never excluded).
+     opts carries the shared combined filters (starts/ends/contains/pattern/
+     length); a length other than 5 can never match a Wordle word. */
+  function wordleFilter(pattern, include, exclude, opts) {
     if (!DICT) throw new Error("dictionary not loaded");
+    var filters = cleanFilters(opts);
+    if (filters.length && filters.length !== 5) return [];
     pattern = (pattern || "_____").toLowerCase().replace(/[^a-z_.]/g, "").padEnd(5, "_").slice(0, 5);
     include = (include || "").toLowerCase().replace(/[^a-z]/g, "");
     exclude = (exclude || "").toLowerCase().replace(/[^a-z]/g, "");
@@ -119,14 +166,184 @@
       }
       if (!okWord) continue;
       for (i = 0; i < include.length; i++) if (w.indexOf(include[i]) === -1) { okWord = false; break; }
+      if (okWord && !passesFilters(w, filters)) okWord = false;
       if (okWord) out.push(w);
     }
     return out;
   }
 
-  var api = { SCRABBLE: SCRABBLE, WWF: WWF, scoreWord: scoreWord,
+  /* ---------------- board-aware Scrabble helper ----------------
+     A play is a word laid along one row of squares, starting at square 1.
+     cells[i] = { letter, mult }: letter is a tile ALREADY on the board at
+     that square (scores face value, earns no premium, does not trigger a
+     word premium — the real rule); mult is "", "DL", "TL", "DW" or "TW"
+     and applies only to a tile newly placed on that square. Blank tiles
+     ('?' in the rack) score 0 but still trigger a word premium they land
+     on. Playing all 7 tiles of a 7-tile rack adds the 50-point bingo. */
+  var PREMIUMS = { DL: { letter: 2, word: 1 }, TL: { letter: 3, word: 1 },
+                   DW: { letter: 1, word: 2 }, TW: { letter: 1, word: 3 } };
+
+  function normalizeCells(cells) {
+    var out = [];
+    for (var i = 0; i < 15; i++) {
+      var c = (cells && cells[i]) || {};
+      out.push({
+        letter: (c.letter || "").toLowerCase().replace(/[^a-z]/g, "").slice(0, 1),
+        mult: PREMIUMS[c.mult] ? c.mult : ""
+      });
+    }
+    return out;
+  }
+
+  /* True board score of one word, or null if the rack cannot form it
+     against the fixed letters. rackLetters may contain '?' blanks. */
+  function scorePlay(word, cells, rackLetters, game) {
+    var t = TABLES[game] || SCRABBLE;
+    var cs = normalizeCells(cells);
+    var rackStr = (rackLetters || "").toLowerCase().replace(/[^a-z?]/g, "");
+    var wild = 0, rackOnly = "";
+    for (var i = 0; i < rackStr.length; i++) {
+      if (rackStr[i] === "?") wild++; else rackOnly += rackStr[i];
+    }
+    var rack = letterCounts(rackOnly);
+    var rackTiles = rackStr.length;
+    var letterSum = 0, wordMult = 1, used = 0, blanksLeft = wild;
+    for (i = 0; i < word.length; i++) {
+      var cell = cs[i] || { letter: "", mult: "" };
+      var ch = word[i], code = ch.charCodeAt(0) - 97;
+      if (cell.letter) {
+        if (cell.letter !== ch) return null;
+        letterSum += t[ch] || 0;
+        continue;
+      }
+      var prem = PREMIUMS[cell.mult];
+      if (rack[code] > 0) {
+        rack[code]--;
+        letterSum += (t[ch] || 0) * (prem ? prem.letter : 1);
+      } else if (blanksLeft > 0) {
+        blanksLeft--;
+      } else return null;
+      if (prem) wordMult *= prem.word;
+      used++;
+    }
+    if (!used) return null;
+    var total = letterSum * wordMult;
+    if (used === 7 && rackTiles === 7) total += 50;
+    return total;
+  }
+
+  /* Every play the rack makes along the row, ranked by true score.
+     opts carries the shared combined filters plus { game }. */
+  function boardSearch(letters, cells, opts) {
+    if (!DICT) throw new Error("dictionary not loaded");
+    opts = opts || {};
+    var game = opts.game || "scrabble";
+    var cs = normalizeCells(cells);
+    var filters = cleanFilters(opts);
+    var lastFixed = -1;
+    for (var i = 0; i < 15; i++) if (cs[i].letter) lastFixed = i;
+    var maxLen = filters.length || 15;
+    var out = [];
+    for (var len = 2; len <= maxLen; len++) {
+      if (len <= lastFixed) continue;
+      var bucket = DICT.byLen[len];
+      if (!bucket) continue;
+      for (var j = 0; j < bucket.length; j++) {
+        var word = bucket[j];
+        var fixedOk = true;
+        for (var p = 0; p < len; p++) {
+          if (cs[p].letter && cs[p].letter !== word[p]) { fixedOk = false; break; }
+        }
+        if (!fixedOk) continue;
+        if (!passesFilters(word, filters)) continue;
+        var sc = scorePlay(word, cs, letters, game);
+        if (sc !== null) out.push({ word: word, score: sc });
+      }
+    }
+    out.sort(function (a, b) { return b.score - a.score || (a.word < b.word ? -1 : 1); });
+    return out;
+  }
+
+  /* ---------------- shareable result links ----------------
+     State <-> query string. Board cells travel as two aligned strings:
+     bpat (fixed letters, '.' = empty square) and bmult ('.' = none,
+     '2' = DL, '3' = TL, 'd' = DW, 'w' = TW), trailing empties trimmed. */
+  var MULT_TO_CHAR = { DL: "2", TL: "3", DW: "d", TW: "w" };
+  var CHAR_TO_MULT = { "2": "DL", "3": "TL", "d": "DW", "w": "TW" };
+
+  function encodeBoard(cells) {
+    var cs = normalizeCells(cells), last = -1, i;
+    for (i = 0; i < 15; i++) if (cs[i].letter || cs[i].mult) last = i;
+    if (last < 0) return null;
+    var bpat = "", bmult = "";
+    for (i = 0; i <= last; i++) {
+      bpat += cs[i].letter || ".";
+      bmult += cs[i].mult ? MULT_TO_CHAR[cs[i].mult] : ".";
+    }
+    return { bpat: bpat, bmult: bmult };
+  }
+
+  function decodeBoard(bpat, bmult) {
+    var cells = [], n = Math.max((bpat || "").length, (bmult || "").length);
+    for (var i = 0; i < n && i < 15; i++) {
+      cells.push({
+        letter: bpat && /[a-z]/i.test(bpat[i] || "") ? bpat[i].toLowerCase() : "",
+        mult: CHAR_TO_MULT[(bmult || "")[i]] || ""
+      });
+    }
+    return cells;
+  }
+
+  function buildQuery(state) {
+    state = state || {};
+    var p = new URLSearchParams();
+    ["mode", "letters", "starts", "ends", "contains", "pattern", "include", "exclude", "pos"].forEach(function (k) {
+      if (state[k]) p.set(k, state[k]);
+    });
+    if (state.length) p.set("len", String(state.length));
+    if (state.game && state.game !== "scrabble") p.set("game", state.game);
+    if (state.cells) {
+      var b = encodeBoard(state.cells);
+      if (b) { p.set("bpat", b.bpat); p.set("bmult", b.bmult); }
+    }
+    return p.toString();
+  }
+
+  function parseQuery(search) {
+    var p = new URLSearchParams((search || "").replace(/^\?/, ""));
+    var state = {};
+    ["mode", "letters", "starts", "ends", "contains", "pattern", "include", "exclude", "pos"].forEach(function (k) {
+      var v = p.get(k);
+      if (v) state[k] = v;
+    });
+    if (p.get("len")) state.length = parseInt(p.get("len"), 10) || 0;
+    if (p.get("game")) state.game = p.get("game");
+    if (p.get("bpat") || p.get("bmult")) state.cells = decodeBoard(p.get("bpat") || "", p.get("bmult") || "");
+    return state;
+  }
+
+  /* The honest speed line: ms is always a value measured around the real
+     search call on the visitor's device — never a typed-in number. */
+  function speedLine(total, ms) {
+    var shown = ms < 10 ? ms.toFixed(1) : String(Math.round(ms));
+    return "Searched " + Number(total).toLocaleString("en-US") + " words in " + shown + " ms on your device";
+  }
+
+  function dictWordCount() {
+    if (!DICT) return 0;
+    var n = 0;
+    Object.keys(DICT.byLen).forEach(function (len) { n += DICT.byLen[len].length; });
+    return n;
+  }
+
+  var api = { SCRABBLE: SCRABBLE, WWF: WWF, PREMIUMS: PREMIUMS, scoreWord: scoreWord,
               loadDictionary: loadDictionary, unscramble: unscramble,
-              wordleFilter: wordleFilter, getDict: function () { return DICT; } };
+              wordleFilter: wordleFilter, patternMatch: patternMatch,
+              passesFilters: passesFilters, scorePlay: scorePlay, boardSearch: boardSearch,
+              buildQuery: buildQuery, parseQuery: parseQuery,
+              encodeBoard: encodeBoard, decodeBoard: decodeBoard,
+              speedLine: speedLine, dictWordCount: dictWordCount,
+              getDict: function () { return DICT; } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.WordSolver = api;
 
@@ -225,25 +442,169 @@
     return wrap;
   }
 
+  function readFilters(root) {
+    var lenSel = $("[data-lenfilter]", root);
+    return {
+      starts: ($("[data-starts]", root) || {}).value || "",
+      ends: ($("[data-ends]", root) || {}).value || "",
+      contains: ($("[data-contains]", root) || {}).value || "",
+      pattern: ($("[data-pattern]", root) || {}).value || "",
+      length: lenSel && lenSel.value !== "any" ? parseInt(lenSel.value, 10) || 0 : 0
+    };
+  }
+
+  function setSpeed(root, ms) {
+    var el = $("[data-speed]", root);
+    if (el) el.textContent = speedLine(dictWordCount(), ms);
+  }
+
+  /* ---- board row (Scrabble finder) ---- */
+  function buildBoardRow(root, schedule) {
+    var row = $("[data-board-row]", root);
+    if (!row || row.children.length) return;
+    for (var i = 0; i < 15; i++) {
+      var cell = document.createElement("div");
+      cell.className = "board-cell";
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.maxLength = 1; inp.setAttribute("data-board-letter", "");
+      inp.setAttribute("aria-label", "Square " + (i + 1) + " — letter already on the board");
+      inp.autocomplete = "off"; inp.spellcheck = false;
+      var sel = document.createElement("select");
+      sel.setAttribute("data-board-mult", "");
+      sel.setAttribute("aria-label", "Square " + (i + 1) + " premium");
+      ["", "DL", "TL", "DW", "TW"].forEach(function (m) {
+        var o = document.createElement("option");
+        o.value = m; o.textContent = m || "—";
+        sel.appendChild(o);
+      });
+      inp.addEventListener("input", function () {
+        this.value = (this.value || "").slice(-1).toUpperCase();
+        schedule();
+      });
+      sel.addEventListener("change", function () {
+        this.className = this.value ? "mult-" + this.value : "";
+        schedule();
+      });
+      cell.appendChild(inp); cell.appendChild(sel);
+      row.appendChild(cell);
+    }
+    var clear = $("[data-board-clear]", root);
+    if (clear) clear.addEventListener("click", function () {
+      $$("[data-board-letter]", root).forEach(function (el) { el.value = ""; });
+      $$("[data-board-mult]", root).forEach(function (el) { el.value = ""; el.className = ""; });
+      schedule();
+    });
+  }
+
+  function readCells(root) {
+    var letters = $$("[data-board-letter]", root), mults = $$("[data-board-mult]", root);
+    if (!letters.length) return null;
+    var cells = [];
+    for (var i = 0; i < letters.length; i++) {
+      cells.push({ letter: (letters[i].value || "").toLowerCase(), mult: mults[i] ? mults[i].value : "" });
+    }
+    return cells;
+  }
+
+  function writeCells(root, cells) {
+    var letters = $$("[data-board-letter]", root), mults = $$("[data-board-mult]", root);
+    (cells || []).forEach(function (c, i) {
+      if (letters[i] && c.letter) letters[i].value = c.letter.toUpperCase();
+      if (mults[i] && c.mult) { mults[i].value = c.mult; mults[i].className = "mult-" + c.mult; }
+    });
+  }
+
+  function boardActive(root) {
+    var t = $("[data-board-toggle]", root);
+    return !!(t && t.checked);
+  }
+
+  /* ---- shareable result links: state lives in the URL ---- */
+  function collectState(root) {
+    var mode = root.getAttribute("data-mode") || state.mode;
+    var st = { mode: mode, game: state.game };
+    var lettersEl = $("[data-letters]", root);
+    if (lettersEl && lettersEl.value) st.letters = lettersEl.value.toLowerCase();
+    var f = readFilters(root);
+    if (f.starts) st.starts = f.starts.toLowerCase();
+    if (f.ends) st.ends = f.ends.toLowerCase();
+    if (f.contains) st.contains = f.contains.toLowerCase();
+    if (f.pattern) st.pattern = f.pattern.toLowerCase();
+    if (f.length) st.length = f.length;
+    if (mode === "wordle") {
+      var boxes = $$("[data-pos]", root);
+      var pos = boxes.map(function (b) { return (b.value || ".").toLowerCase(); }).join("");
+      if (/[a-z]/.test(pos)) st.pos = pos;
+      var inc = ($("[data-include]", root) || {}).value || "";
+      var exc = ($("[data-exclude]", root) || {}).value || "";
+      if (inc) st.include = inc.toLowerCase();
+      if (exc) st.exclude = exc.toLowerCase();
+    }
+    if (boardActive(root)) {
+      var cells = readCells(root);
+      if (cells) st.cells = cells;
+    }
+    return st;
+  }
+
+  function syncURL(root) {
+    try {
+      var qs = buildQuery(collectState(root));
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+    } catch (e) { /* history is a nicety, never a blocker */ }
+  }
+
+  function renderPlays(container, plays) {
+    container.innerHTML = "";
+    if (!plays.length) {
+      container.innerHTML = '<p class="no-results">No plays fit that rack and board row. Check the fixed letters and premiums and try again — blanks are typed as <strong>?</strong>.</p>';
+      return;
+    }
+    var head = document.createElement("p");
+    head.className = "result-count";
+    head.textContent = plays.length + (plays.length === 1 ? " play" : " plays") + " — best true board score first, premiums and word multipliers applied.";
+    container.appendChild(head);
+    var wrap = document.createElement("div");
+    wrap.className = "chips";
+    var SHOW = 120;
+    plays.slice(0, SHOW).forEach(function (r) { wrap.appendChild(chip(r)); });
+    container.appendChild(wrap);
+    if (plays.length > SHOW) {
+      var btn = document.createElement("button");
+      btn.className = "btn ghost show-all";
+      btn.textContent = "Show all " + plays.length + " plays";
+      btn.addEventListener("click", function () {
+        plays.slice(SHOW).forEach(function (r) { wrap.appendChild(chip(r)); });
+        btn.remove();
+      });
+      container.appendChild(btn);
+    }
+  }
+
   function runLetters(root) {
     var lettersEl = $("[data-letters]", root);
     var letters = lettersEl.value || "";
     if (letters.replace(/[^a-zA-Z?]/g, "").length < 2) { $("[data-results]", root).innerHTML = ""; return; }
     ensureDict(function () {
-      var opts = {
-        game: state.game,
-        exactLength: state.mode === "anagram",
-        starts: ($("[data-starts]", root) || {}).value || "",
-        ends: ($("[data-ends]", root) || {}).value || "",
-        contains: ($("[data-contains]", root) || {}).value || ""
-      };
-      var lenSel = $("[data-lenfilter]", root);
-      var groups = unscramble(letters, opts);
-      if (lenSel && lenSel.value !== "any") {
-        var want = parseInt(lenSel.value, 10);
-        groups = groups.filter(function (g) { return g.len === want; });
+      var mode = root.getAttribute("data-mode") || state.mode;
+      var filters = readFilters(root);
+      if (mode === "scrabble" && boardActive(root)) {
+        var cells = readCells(root);
+        var t0 = performance.now();
+        var plays = boardSearch(letters, cells, Object.assign({ game: state.game }, filters));
+        var ms = performance.now() - t0;
+        renderPlays($("[data-results]", root), plays);
+        setSpeed(root, ms);
+        syncURL(root);
+        return;
       }
+      var opts = Object.assign({ game: state.game, exactLength: mode === "anagram" }, filters);
+      var t1 = performance.now();
+      var groups = unscramble(letters, opts);
+      var ms1 = performance.now() - t1;
       renderGroups($("[data-results]", root), groups);
+      setSpeed(root, ms1);
+      syncURL(root);
     });
   }
 
@@ -252,12 +613,17 @@
     var pattern = boxes.map(function (b) { return (b.value || "_").toLowerCase(); }).join("");
     var include = ($("[data-include]", root) || {}).value || "";
     var exclude = ($("[data-exclude]", root) || {}).value || "";
-    if (pattern === "_____" && !include && !exclude) { $("[data-results]", root).innerHTML = ""; return; }
+    var filters = readFilters(root);
+    if (pattern === "_____" && !include && !exclude && !filters.starts && !filters.ends && !filters.contains && !filters.pattern) { $("[data-results]", root).innerHTML = ""; return; }
     ensureDict(function () {
-      var words = wordleFilter(pattern, include, exclude);
+      var t0 = performance.now();
+      var words = wordleFilter(pattern, include, exclude, filters);
+      var ms = performance.now() - t0;
       var groups = words.length ? [{ len: 5, words: words.map(function (w) { return { word: w, score: scoreWord(w, state.game) }; }) }] : [];
       groups.forEach(function (g) { g.words.sort(function (a, b) { return a.word < b.word ? -1 : 1; }); });
       renderGroups($("[data-results]", root), groups);
+      setSpeed(root, ms);
+      syncURL(root);
     });
   }
 
@@ -271,6 +637,22 @@
         if (mode === "wordle") runWordle(root); else runLetters(root);
       }, 50);
     }
+    buildBoardRow(root, schedule);
+    var boardToggle = $("[data-board-toggle]", root);
+    if (boardToggle) boardToggle.addEventListener("change", function () {
+      var wrap = $("[data-board-wrap]", root);
+      if (wrap) wrap.hidden = !boardToggle.checked;
+      schedule();
+    });
+    var shareBtn = $("[data-share]", root);
+    if (shareBtn) shareBtn.addEventListener("click", function () {
+      syncURL(root);
+      var note = $("[data-share-note]", root);
+      function done(ok) { if (note) note.textContent = ok ? "Link copied — it restores this exact search." : location.href; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(function () { done(true); }, function () { done(false); });
+      } else done(false);
+    });
     if (lettersEl) {
       lettersEl.addEventListener("input", schedule);
       lettersEl.addEventListener("focus", function () { ensureDict(function () {}); }, { once: true });
@@ -286,16 +668,33 @@
         if (e.key === "Backspace" && !box.value && idx > 0) arr[idx - 1].focus();
       });
     });
-    // Deep links: ?letters=, ?starts=, ?ends=, ?contains=, ?len=
-    var q = new URLSearchParams(location.search);
-    if (q.get("letters") && lettersEl) lettersEl.value = q.get("letters");
-    ["starts", "ends", "contains"].forEach(function (k) {
+    // Shareable result links: opening a link restores the exact search —
+    // letters, every filter, the game, the Wordle clues and the board row.
+    var q = parseQuery(location.search);
+    if (q.letters && lettersEl) lettersEl.value = q.letters;
+    ["starts", "ends", "contains", "pattern", "include", "exclude"].forEach(function (k) {
       var el = $("[data-" + k + "]", root);
-      if (el && q.get(k)) el.value = q.get(k);
+      if (el && q[k]) el.value = q[k];
     });
     var lenSel = $("[data-lenfilter]", root);
-    if (lenSel && q.get("len")) lenSel.value = q.get("len");
-    if (lettersEl && lettersEl.value) schedule();
+    if (lenSel && q.length) lenSel.value = String(q.length);
+    if (q.game) {
+      state.game = q.game;
+      $$("[data-game]").forEach(function (sel) { sel.value = q.game; });
+    }
+    if (q.pos) {
+      $$("[data-pos]", root).forEach(function (box, i) {
+        var ch = q.pos[i];
+        if (ch && /[a-z]/i.test(ch)) box.value = ch.toUpperCase();
+      });
+    }
+    if (q.cells && boardToggle) {
+      writeCells(root, q.cells);
+      boardToggle.checked = true;
+      var bwrap = $("[data-board-wrap]", root);
+      if (bwrap) bwrap.hidden = false;
+    }
+    if ((lettersEl && lettersEl.value) || q.pos || q.include || q.exclude || q.starts || q.ends || q.contains || q.pattern) schedule();
     var form = $("form", root);
     if (form) form.addEventListener("submit", function (e) { e.preventDefault(); schedule(); });
   }

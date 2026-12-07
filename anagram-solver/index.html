@@ -52,9 +52,20 @@
     <option value="wwf">Words With Friends</option>
   </select>
 </label></div>
+    <div class="filters">
+<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
+<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
+<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
+<label class="fld">Length
+  <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
+</label>
+</div>
     
-    <p class="tool-hint">Exact anagrams only — every letter used, nothing left over.</p>
+    <p class="tool-hint">Exact anagrams only — every letter used, nothing left over. The filters still apply on top.</p>
+    <div class="share-row"><button type="button" class="btn ghost share-btn" data-share>Copy link to this search</button><span class="share-note" data-share-note></span></div>
     <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
 </div>
