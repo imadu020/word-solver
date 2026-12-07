@@ -66,6 +66,9 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
@@ -350,6 +353,18 @@ def score_table_html(table, name):
     return f'<h3>{name}</h3><table class="data score-table"><tbody>{rows}</tbody></table>'
 
 
+def tiles(word, table=SCRABBLE):
+    """Real letter tiles (letter + Scrabble score subscript) spelling a real
+    dictionary word — the site's visual system, pure HTML/CSS."""
+    return '<div class="tiles" aria-hidden="true">' + "".join(
+        f'<span class="tile-lg">{c.upper()}<sub>{table[c]}</sub></span>' for c in word) + "</div>"
+
+
+def tiles_sm(word, table=SCRABBLE):
+    return '<div class="tiles sm" aria-hidden="true">' + "".join(
+        f'<span class="tile-lg">{c.upper()}<sub>{table[c]}</sub></span>' for c in word) + "</div>"
+
+
 def chips(words, table=SCRABBLE):
     return '<div class="chips static">' + "".join(
         f'<span class="chip"><span class="chip-word">{w}</span><span class="chip-score">{score(w, table)}</span></span>'
@@ -373,24 +388,37 @@ PAGES["index.html"] = page(
     "Word Solver — Unscrambler, Anagram Solver, Wordle Helper & Scrabble Word Finder",
     f"Free word solver with a {COUNT_FMT}-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser, no sign-up.",
     "/", f"""
-<section class="hero">
-  <p class="kicker">Free · No sign-up · Works offline after first load</p>
-  <h1>Every word your letters can make — <span>found as you type</span></h1>
+<section class="hero hero-band">
+  <p class="eyebrow on-deep">Free · No sign-up · Works offline</p>
+  <h1>Every <span>word</span> your letters can make.</h1>
   <p class="lede">One fast page, four tools, {COUNT_FMT} words. Type your rack and the answers appear
   instantly — longest first, with Scrabble and Words With Friends scores on every word. No page
   reloads, no waiting, no account.</p>
+  {tiles("solver")}
 </section>
+<div class="tool-shell" id="solve">
 {tools_block()}
+</div>
 <div class="ad-slot" data-slot="results-after"></div>
-<section>
-  <h2>New: a daily puzzle, and lists that remember your words</h2>
+<section class="proof-sec">
+  <div class="proof">
+    <div class="stat"><span class="num">{COUNT_FMT}</span><span class="lbl">words in the dictionary</span></div>
+    <div class="stat"><span class="num">4</span><span class="lbl">tools on one page — unscrambler, anagrams, Wordle, Scrabble</span></div>
+    <div class="stat"><span class="num">{len(BY_LEN[2])}</span><span class="lbl">two-letter words, listed in full with scores</span></div>
+    <div class="stat"><span class="num">0</span><span class="lbl">letters sent to a server — every search runs on your device, offline after the first load</span></div>
+  </div>
+</section>
+<section class="sec">
+  <p class="eyebrow">New</p>
+  <h2>A daily puzzle, and lists that remember your words.</h2>
   <div class="cards">
     <a class="card" href="/daily-challenge/"><span class="card-title">Daily Challenge</span><span class="card-ex">One seeded puzzle a day from the real {COUNT_FMT}-word dictionary — the same 7 letters for everyone. Find every word hiding in them and keep your streak alive.</span><span class="card-go">Play today's puzzle →</span></a>
     <a class="card" href="/my-lists/"><span class="card-title">My Lists</span><span class="card-ex">Tap the + on any word in the results above to save it to a named list — your Q-words, your bingos, your study set. Lists live in your browser, free, no account, and export as plain text.</span><span class="card-go">Open My Lists →</span></a>
   </div>
 </section>
-<section>
-  <h2>Why players switch to this one</h2>
+<section class="sec band-tint">
+  <p class="eyebrow">Why Word Solver</p>
+  <h2>Why players switch to this one.</h2>
   <div class="steps">
     <div class="step"><strong>Instant, not submitted</strong>Other unscramblers reload the page on every search. Here the dictionary lives in your browser, so results update with every letter you type.</div>
     <div class="step"><strong>Blanks done honestly</strong>Type ? for a blank tile. Words that spend your blank are found — and the letter it covers scores 0, so the score you see is the score you get.</div>
@@ -398,8 +426,9 @@ PAGES["index.html"] = page(
     <div class="step"><strong>Private by design</strong>Your letters never leave your device. There is no server search to log them — after the first load it even works offline.</div>
   </div>
 </section>
-<section>
-  <h2>Word lists players actually use</h2>
+<section class="sec">
+  <p class="eyebrow">Word lists</p>
+  <h2>Word lists players actually use.</h2>
   <div class="cards">
     <a class="card" href="/2-letter-words/"><span class="card-title">2-Letter Words</span><span class="card-ex">All {len(BY_LEN[2])} two-letter words with scores — the most valuable list in word games.</span><span class="card-go">Open the list →</span></a>
     <a class="card" href="/words-by-length/"><span class="card-title">Words by Length</span><span class="card-ex">Complete lists from 2 to 9 letters, and the finder preset for 10–15.</span><span class="card-go">Browse by length →</span></a>
@@ -409,9 +438,18 @@ PAGES["index.html"] = page(
     <a class="card" href="/wordle-helper/"><span class="card-title">Wordle Helper</span><span class="card-ex">Stuck on today's Wordle? Enter the greens, yellows and greys and see every candidate left.</span><span class="card-go">Solve it →</span></a>
   </div>
 </section>
-<section>
-  <h2>Questions, answered honestly</h2>
+<section class="sec band-tint">
+  <p class="eyebrow">Honest answers</p>
+  <h2>Questions, answered honestly.</h2>
   {faq_html(FAQS)}
+</section>
+<section class="sec band-deep">
+  <p class="eyebrow on-deep">Word Solver</p>
+  <h2>Every word your letters can make.</h2>
+  <p>Type your rack and see every play it holds — longest first, honestly scored, found as you type.</p>
+  {tiles_sm("bingo")}
+  <p style="margin-top:var(--s4)"><a class="btn on-deep" href="/unscrambler/">Open the unscrambler</a></p>
+  <p class="fine">Word Solver's dictionary is built from public-domain word lists. It is not the official Scrabble dictionary — tournament rulings always follow the official list of the game you are playing.</p>
 </section>""", faq_ld(FAQS) + app_ld("Word Solver", "/"))
 
 # ------------------------------------------------------------ tool pages

@@ -18,6 +18,9 @@
 <meta name="twitter:title" content="Word Solver — Unscrambler, Anagram Solver, Wordle Helper & Scrabble Word Finder">
 <meta name="twitter:description" content="Free word solver with a 181,319-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser, no sign-up.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"https://word-solver-94j.pages.dev/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words can Word Solver find?", "acceptedAnswer": {"@type": "Answer", "text": "The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text \u2014 we trimmed the never-used tail instead of padding the count."}}, {"@type": "Question", "name": "Is QI a valid word?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand \u2014 older dictionaries miss them."}}, {"@type": "Question", "name": "What does the ? mean when I type my letters?", "acceptedAnswer": {"@type": "Answer", "text": "A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 \u2014 the score shown already accounts for that."}}, {"@type": "Question", "name": "Is this the official Scrabble dictionary?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word."}}, {"@type": "Question", "name": "Does Word Solver work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first time you search, the dictionary loads into your browser (about 1.7 MB of text, compressed on the way). After that, every search runs on your device \u2014 no connection needed, and your letters are never sent anywhere."}}, {"@type": "Question", "name": "Is it free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Completely free, no account, no sign-up. Type your letters and the words appear as you type."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Solver", "url": "https://word-solver-94j.pages.dev/", "applicationCategory": "GameApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -32,13 +35,15 @@
 <main>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 
-<section class="hero">
-  <p class="kicker">Free · No sign-up · Works offline after first load</p>
-  <h1>Every word your letters can make — <span>found as you type</span></h1>
+<section class="hero hero-band">
+  <p class="eyebrow on-deep">Free · No sign-up · Works offline</p>
+  <h1>Every <span>word</span> your letters can make.</h1>
   <p class="lede">One fast page, four tools, 181,319 words. Type your rack and the answers appear
   instantly — longest first, with Scrabble and Words With Friends scores on every word. No page
   reloads, no waiting, no account.</p>
+  <div class="tiles" aria-hidden="true"><span class="tile-lg">S<sub>1</sub></span><span class="tile-lg">O<sub>1</sub></span><span class="tile-lg">L<sub>1</sub></span><span class="tile-lg">V<sub>4</sub></span><span class="tile-lg">E<sub>1</sub></span><span class="tile-lg">R<sub>1</sub></span></div>
 </section>
+<div class="tool-shell" id="solve">
 <div data-tools><div class="tabs" role="tablist"><button type="button" class="tab active" data-tab="unscramble">Unscrambler</button><button type="button" class="tab" data-tab="anagram">Anagram Solver</button><button type="button" class="tab" data-tab="wordle">Wordle Helper</button><button type="button" class="tab" data-tab="scrabble">Scrabble Finder</button></div><div data-panel="unscramble"><div class="tool" data-tool data-mode="unscramble">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Your letters
@@ -114,16 +119,27 @@
     <div data-results class="results"></div>
   </form>
 </div></div></div>
+</div>
 <div class="ad-slot" data-slot="results-after"></div>
-<section>
-  <h2>New: a daily puzzle, and lists that remember your words</h2>
+<section class="proof-sec">
+  <div class="proof">
+    <div class="stat"><span class="num">181,319</span><span class="lbl">words in the dictionary</span></div>
+    <div class="stat"><span class="num">4</span><span class="lbl">tools on one page — unscrambler, anagrams, Wordle, Scrabble</span></div>
+    <div class="stat"><span class="num">122</span><span class="lbl">two-letter words, listed in full with scores</span></div>
+    <div class="stat"><span class="num">0</span><span class="lbl">letters sent to a server — every search runs on your device, offline after the first load</span></div>
+  </div>
+</section>
+<section class="sec">
+  <p class="eyebrow">New</p>
+  <h2>A daily puzzle, and lists that remember your words.</h2>
   <div class="cards">
     <a class="card" href="/daily-challenge/"><span class="card-title">Daily Challenge</span><span class="card-ex">One seeded puzzle a day from the real 181,319-word dictionary — the same 7 letters for everyone. Find every word hiding in them and keep your streak alive.</span><span class="card-go">Play today's puzzle →</span></a>
     <a class="card" href="/my-lists/"><span class="card-title">My Lists</span><span class="card-ex">Tap the + on any word in the results above to save it to a named list — your Q-words, your bingos, your study set. Lists live in your browser, free, no account, and export as plain text.</span><span class="card-go">Open My Lists →</span></a>
   </div>
 </section>
-<section>
-  <h2>Why players switch to this one</h2>
+<section class="sec band-tint">
+  <p class="eyebrow">Why Word Solver</p>
+  <h2>Why players switch to this one.</h2>
   <div class="steps">
     <div class="step"><strong>Instant, not submitted</strong>Other unscramblers reload the page on every search. Here the dictionary lives in your browser, so results update with every letter you type.</div>
     <div class="step"><strong>Blanks done honestly</strong>Type ? for a blank tile. Words that spend your blank are found — and the letter it covers scores 0, so the score you see is the score you get.</div>
@@ -131,8 +147,9 @@
     <div class="step"><strong>Private by design</strong>Your letters never leave your device. There is no server search to log them — after the first load it even works offline.</div>
   </div>
 </section>
-<section>
-  <h2>Word lists players actually use</h2>
+<section class="sec">
+  <p class="eyebrow">Word lists</p>
+  <h2>Word lists players actually use.</h2>
   <div class="cards">
     <a class="card" href="/2-letter-words/"><span class="card-title">2-Letter Words</span><span class="card-ex">All 122 two-letter words with scores — the most valuable list in word games.</span><span class="card-go">Open the list →</span></a>
     <a class="card" href="/words-by-length/"><span class="card-title">Words by Length</span><span class="card-ex">Complete lists from 2 to 9 letters, and the finder preset for 10–15.</span><span class="card-go">Browse by length →</span></a>
@@ -142,9 +159,18 @@
     <a class="card" href="/wordle-helper/"><span class="card-title">Wordle Helper</span><span class="card-ex">Stuck on today's Wordle? Enter the greens, yellows and greys and see every candidate left.</span><span class="card-go">Solve it →</span></a>
   </div>
 </section>
-<section>
-  <h2>Questions, answered honestly</h2>
+<section class="sec band-tint">
+  <p class="eyebrow">Honest answers</p>
+  <h2>Questions, answered honestly.</h2>
   <h3>How many words can Word Solver find?</h3><p>The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text — we trimmed the never-used tail instead of padding the count.</p><h3>Is QI a valid word?</h3><p>Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand — older dictionaries miss them.</p><h3>What does the ? mean when I type my letters?</h3><p>A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 — the score shown already accounts for that.</p><h3>Is this the official Scrabble dictionary?</h3><p>No — and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word.</p><h3>Does Word Solver work offline?</h3><p>Yes. The first time you search, the dictionary loads into your browser (about 1.7 MB of text, compressed on the way). After that, every search runs on your device — no connection needed, and your letters are never sent anywhere.</p><h3>Is it free? Do I need an account?</h3><p>Completely free, no account, no sign-up. Type your letters and the words appear as you type.</p>
+</section>
+<section class="sec band-deep">
+  <p class="eyebrow on-deep">Word Solver</p>
+  <h2>Every word your letters can make.</h2>
+  <p>Type your rack and see every play it holds — longest first, honestly scored, found as you type.</p>
+  <div class="tiles sm" aria-hidden="true"><span class="tile-lg">B<sub>3</sub></span><span class="tile-lg">I<sub>1</sub></span><span class="tile-lg">N<sub>1</sub></span><span class="tile-lg">G<sub>2</sub></span><span class="tile-lg">O<sub>1</sub></span></div>
+  <p style="margin-top:var(--s4)"><a class="btn on-deep" href="/unscrambler/">Open the unscrambler</a></p>
+  <p class="fine">Word Solver's dictionary is built from public-domain word lists. It is not the official Scrabble dictionary — tournament rulings always follow the official list of the game you are playing.</p>
 </section><section class="fleet-dir" id="all-our-websites">
   <h2>All our websites</h2>
   <p class="small">Every free tool and guide in the WebMint fleet — one family, no sign-ups.</p>
