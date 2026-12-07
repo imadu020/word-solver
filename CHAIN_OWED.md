@@ -8,7 +8,7 @@ and verified locally (engine tests 27/27).
    (the fleet PAT cannot create repos), then push this repo (branch `main`).
 2. **Cloudflare Pages** project `word-solver` (legacy import flow,
    production branch `main`, framework None, build command EMPTY, output `/`)
-   → confirms the live URL https://word-solver.pages.dev. If the name is
+   → confirms the live URL https://word-solver-94j.pages.dev. If the name is
    taken and a suffixed URL is issued instead, update `BASE` in build.py,
    rebuild, and re-push before continuing.
 3. **IndexNow** — ping all sitemap URLs once live (key

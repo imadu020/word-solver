@@ -7,7 +7,7 @@ browser; nothing is uploaded."""
 import json, os, re
 from collections import defaultdict
 
-BASE = "https://word-solver.pages.dev"
+BASE = "https://word-solver-94j.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CHECKED = "7 December 2026"
 
@@ -154,7 +154,7 @@ DIRECTORY = [('Study & Scholarships',
    ('Dreamland Audio', 'https://dreamland-audio.pages.dev', 'Free audiobooks read aloud'),
    ('AniMint', 'https://animint.pages.dev', 'Anime charts, seasons & manga'),
    ('Anime Watch-Order Wire', 'https://anime-watch-order-wire.pages.dev', 'Anime watch orders & filler skips'),
-   ('Mehndi Studio', 'https://mehndi-studio.pages.dev', 'Mehndi designs for every occasion'),
+   ('Mehndi Studio', 'https://mehndi-studio-bh9.pages.dev', 'Mehndi designs for every occasion'),
    ('Whirlpop', 'https://whirlpop.pages.dev', 'Spin wheel & name picker'),
    ('PartyMint', 'https://partymint.pages.dev', 'Multiplayer party games on phones')]),
  ('Hub', [('WebMint', 'https://webmintpk.pages.dev', 'All our sites in one hub')])]

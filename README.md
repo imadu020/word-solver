@@ -24,7 +24,7 @@ with every letter, letter-score tables).
   `noteGenuineDownload()` — inert until the real Smartlink URL is pasted
   into the single `ADS_CONFIG.smartlink` constant. Verify:
   `node tests/ads.test.mjs` (after a build). **No popunder, no social bar — ever.**
-- Assumed production URL: https://word-solver.pages.dev (confirm at Pages
+- Assumed production URL: https://word-solver-94j.pages.dev (confirm at Pages
   creation; if the project name differs, update `BASE` in build.py and rebuild).
 - IndexNow key: `053a125ad3d3fe4853c3c191e4d9b3ab` (key file at repo root).
 
