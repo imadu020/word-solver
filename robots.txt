@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://word-solver.pages.dev/sitemap.xml
