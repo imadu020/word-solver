@@ -9,7 +9,7 @@ from collections import defaultdict
 
 BASE = "https://word-solver-94j.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "7 December 2026"
+CHECKED = "10 December 2026"
 
 with open(os.path.join(ROOT, "assets", "data", "words.txt"), encoding="utf-8") as _f:
     WORDS = [w.strip() for w in _f if w.strip()]
@@ -277,9 +277,13 @@ BOARD_BLOCK = """<div class="board-block">
 </div>"""
 
 
+TWO_WORD_ROW = """<label class="board-toggle"><input type="checkbox" data-twoword> Two words — split the letters into a pair, like dormitory → dirty room (4–13 letters, no blanks)</label>"""
+
+
 def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=True, board=False):
     filters = _filters(with_len) if with_filters else ""
     board_block = BOARD_BLOCK if board else ""
+    twoword_block = TWO_WORD_ROW if mode == "anagram" else ""
     return f"""<div class="tool" data-tool data-mode="{mode}">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">{label}
@@ -288,6 +292,7 @@ def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=T
     <div class="tool-row">{_game_select()}</div>
     {filters}
     {board_block}
+    {twoword_block}
     <p class="tool-hint">{hint}</p>
     {SHARE_ROW}
     <p class="dict-status" role="status"></p>
@@ -410,8 +415,8 @@ PAGES = {}
 
 # ------------------------------------------------------------ homepage
 PAGES["index.html"] = page(
-    "Word Solver — Unscrambler, Anagram Solver, Wordle Helper & Scrabble Word Finder",
-    f"Free word solver with a {COUNT_FMT}-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser, no sign-up.",
+    "Word Solver — Word Unscrambler, Anagram Solver, Wordle Helper",
+    f"Free word solver with a {COUNT_FMT}-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser.",
     "/", f"""
 <section class="hero hero-band">
   <p class="eyebrow on-deep">Free · No sign-up · Works offline</p>
@@ -482,7 +487,7 @@ PAGES["index.html"] = page(
 # ------------------------------------------------------------ tool pages
 PAGES["unscrambler/index.html"] = page(
     "Word Unscrambler — Unscramble Letters Instantly | Word Solver",
-    "Unscramble any letters instantly: type them (use ? for blank tiles) and get every word, grouped by length with Scrabble & Words With Friends scores. Free, no sign-up.",
+    "Unscramble any letters instantly: type them (use ? for blank tiles) and get every word, grouped by length with Scrabble & Words With Friends scores.",
     "/unscrambler/", f"""
 <section class="hero">
   <p class="kicker">Word Unscrambler</p>
@@ -512,7 +517,8 @@ PAGES["anagram-solver/index.html"] = page(
   <p class="kicker">Anagram Solver</p>
   <h1>Find every anagram</h1>
   <p class="lede">Exact anagrams only — every letter used, nothing left over, nothing added.
-  Perfect for word puzzles, name games and the anagram round of any quiz.</p>
+  Perfect for word puzzles, name games and the anagram round of any quiz. Tick <strong>Two words</strong>
+  and it splits your letters into a pair instead — the classic dormitory → dirty room trick.</p>
 </section>
 {PANELS["anagram"]}
 <div class="ad-slot" data-slot="results-after"></div>
@@ -551,7 +557,7 @@ PAGES["wordle-helper/index.html"] = page(
 
 PAGES["scrabble-word-finder/index.html"] = page(
     "Scrabble Word Finder — Best Words From Your Rack | Word Solver",
-    "Scrabble word finder: enter your rack (use ? for blanks) and get every playable word with true Scrabble scores — blank-covered letters score 0. Works for Words With Friends too.",
+    "Scrabble word finder: enter your rack (use ? for blanks) and get every playable word with true Scrabble scores — blank-covered letters score 0.",
     "/scrabble-word-finder/", f"""
 <section class="hero">
   <p class="kicker">Scrabble Word Finder</p>
@@ -584,7 +590,7 @@ _q_no_u = [w for w in WORDS if "q" in w and "qu" not in w]
 _q_no_u.sort(key=lambda w: (len(w), -score(w), w))
 
 PAGES["scrabble-letter-scores/index.html"] = page(
-    "Scrabble Letter Scores — Every Tile Value (Scrabble & Words With Friends)",
+    "Scrabble & Words With Friends Letter Scores — Every Tile Value",
     "Complete letter values for Scrabble and Words With Friends, the highest-scoring 2- and 3-letter words, and every Q-without-U word worth knowing.",
     "/scrabble-letter-scores/", f"""
 <section class="hero">
@@ -756,7 +762,7 @@ _daily_faqs = [
      "shorter word adds points too."),
 ]
 PAGES["daily-challenge/index.html"] = page(
-    "Daily Word Challenge — One Puzzle a Day From 181,319 Real Words | Word Solver",
+    "Daily Word Challenge — One Puzzle a Day | Word Solver",
     "A free daily word puzzle: the same 7 letters for everyone, every dictionary word hiding in them to find, a score and a streak kept in your browser. No sign-up.",
     "/daily-challenge/", f"""
 <section class="hero">
@@ -796,7 +802,7 @@ PAGES["daily-challenge/index.html"] = page(
 
 PAGES["my-lists/index.html"] = page(
     "My Lists — Your Saved Words | Word Solver",
-    "Save words from any Word Solver result into named lists in your browser: create, rename and delete lists, add and remove words, and export any list as plain text. Free, no account.",
+    "Save words from any Word Solver result into named lists in your browser: create, rename, delete and export lists as plain text. Free, no account.",
     "/my-lists/", f"""
 <section class="hero">
   <p class="kicker">Saved Words · Free · No sign-up</p>

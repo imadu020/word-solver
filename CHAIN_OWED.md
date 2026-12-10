@@ -1,18 +1,9 @@
-# Launch chain owed — Word Solver (built 7 Dec 2026, repo-complete, NOT live)
+# Launch chain owed — Word Solver (built 7 Dec 2026)
 
-All steps need the owner's signed-in Chrome / fleet accounts, per the
-standard fleet chain. Nothing here blocks the build; the site is complete
-and verified locally (engine tests 27/27).
-
-1. **GitHub repo** `imadu020/word-solver` — create in the cloud browser
-   (the fleet PAT cannot create repos), then push this repo (branch `main`).
-2. **Cloudflare Pages** project `word-solver` (legacy import flow,
-   production branch `main`, framework None, build command EMPTY, output `/`)
-   → confirms the live URL https://word-solver-94j.pages.dev. If the name is
-   taken and a suffixed URL is issued instead, update `BASE` in build.py,
-   rebuild, and re-push before continuing.
-3. **IndexNow** — ping all sitemap URLs once live (key
-   `053a125ad3d3fe4853c3c191e4d9b3ab`, key file already at repo root).
+STATUS 10 Dec 2026 (queue #34 review, REVIEW_10DEC.md): steps 1–3 are DONE —
+repo pushed, site LIVE at https://word-solver-94j.pages.dev (the recorded
+URL, no suffix), IndexNow submitted for all 74 sitemap URLs (HTTP 202).
+Steps 4–9 below still need the owner's signed-in Chrome / fleet accounts.
 4. **GSC** — create property, verify (account token meta already in every
    head: `4cG-Xgdo_...`), submit sitemap.
 5. **Bing** — add + verify (msvalidate meta already in every head), submit sitemap.

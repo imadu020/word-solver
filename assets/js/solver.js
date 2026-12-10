@@ -68,16 +68,17 @@
       if (!w) continue;
       (byLen[w.length] = byLen[w.length] || []).push(w);
     }
-    var counts = {};
+    var counts = {}, totalWords = 0;
     Object.keys(byLen).forEach(function (len) {
       var arr = byLen[len], buf = new Uint8Array(arr.length * 26);
+      totalWords += arr.length;
       for (var j = 0; j < arr.length; j++) {
         var word = arr[j], base = j * 26;
         for (var k = 0; k < word.length; k++) buf[base + word.charCodeAt(k) - 97]++;
       }
       counts[len] = buf;
     });
-    DICT = { byLen: byLen, counts: counts, total: lines.length };
+    DICT = { byLen: byLen, counts: counts, total: totalWords };
     return DICT;
   }
 
@@ -170,6 +171,68 @@
       if (okWord) out.push(w);
     }
     return out;
+  }
+
+  /* ---------------- two-word anagrams ----------------
+     Split the letters into a PAIR of words that together use every letter
+     exactly once (dormitory -> dirty + room). Built on a lazily-built
+     sorted-letter signature index over the whole dictionary. No blanks
+     ('?') — a blank could be anything, so pairs would be meaningless —
+     and at most 13 letters, where the pair search stays instant. Each
+     pair is returned once, best combined score first. */
+  var SIG = null;
+  function sigIndex() {
+    if (SIG) return SIG;
+    SIG = {};
+    Object.keys(DICT.byLen).forEach(function (len) {
+      DICT.byLen[len].forEach(function (w) {
+        var s = w.split("").sort().join("");
+        (SIG[s] = SIG[s] || []).push(w);
+      });
+    });
+    return SIG;
+  }
+
+  function twoWordAnagrams(letters, opts) {
+    if (!DICT) throw new Error("dictionary not loaded");
+    opts = opts || {};
+    var game = opts.game || "scrabble";
+    letters = (letters || "").toLowerCase().replace(/[^a-z?]/g, "");
+    if (letters.indexOf("?") !== -1) return [];
+    var n = letters.length;
+    if (n < 4 || n > 13) return [];
+    var rack = letterCounts(letters);
+    var sig = sigIndex();
+    var seen = {}, out = [];
+    for (var len1 = 2; len1 <= n - 2; len1++) {
+      var bucket = DICT.byLen[len1];
+      if (!bucket) continue;
+      var buf = DICT.counts[len1];
+      for (var j = 0; j < bucket.length; j++) {
+        var base = j * 26, fits = true, rem = rack.slice();
+        for (var k = 0; k < 26; k++) {
+          var need = buf[base + k];
+          if (need > rack[k]) { fits = false; break; }
+          rem[k] -= need;
+        }
+        if (!fits) continue;
+        var remSig = "";
+        for (var m = 0; m < 26; m++) for (var q = 0; q < rem[m]; q++) remSig += String.fromCharCode(97 + m);
+        var partners = sig[remSig];
+        if (!partners) continue;
+        var w1 = bucket[j];
+        for (var p = 0; p < partners.length; p++) {
+          var w2 = partners[p];
+          var a = w1 < w2 ? w1 : w2, b = w1 < w2 ? w2 : w1;
+          var key = a + "+" + b;
+          if (seen[key]) continue;
+          seen[key] = true;
+          out.push({ w1: a, w2: b, score: scoreWord(a, game) + scoreWord(b, game) });
+        }
+      }
+    }
+    out.sort(function (x, y) { return y.score - x.score || (x.w1 < y.w1 ? -1 : x.w1 > y.w1 ? 1 : (x.w2 < y.w2 ? -1 : 1)); });
+    return out.slice(0, 300);
   }
 
   /* ---------------- board-aware Scrabble helper ----------------
@@ -301,6 +364,7 @@
       if (state[k]) p.set(k, state[k]);
     });
     if (state.length) p.set("len", String(state.length));
+    if (state.tw) p.set("tw", "1");
     if (state.game && state.game !== "scrabble") p.set("game", state.game);
     if (state.cells) {
       var b = encodeBoard(state.cells);
@@ -317,6 +381,7 @@
       if (v) state[k] = v;
     });
     if (p.get("len")) state.length = parseInt(p.get("len"), 10) || 0;
+    if (p.get("tw")) state.tw = true;
     if (p.get("game")) state.game = p.get("game");
     if (p.get("bpat") || p.get("bmult")) state.cells = decodeBoard(p.get("bpat") || "", p.get("bmult") || "");
     return state;
@@ -337,7 +402,7 @@
   }
 
   var api = { SCRABBLE: SCRABBLE, WWF: WWF, PREMIUMS: PREMIUMS, scoreWord: scoreWord,
-              loadDictionary: loadDictionary, unscramble: unscramble,
+              loadDictionary: loadDictionary, unscramble: unscramble, twoWordAnagrams: twoWordAnagrams,
               wordleFilter: wordleFilter, patternMatch: patternMatch,
               passesFilters: passesFilters, scorePlay: scorePlay, boardSearch: boardSearch,
               buildQuery: buildQuery, parseQuery: parseQuery,
@@ -531,6 +596,8 @@
     if (f.contains) st.contains = f.contains.toLowerCase();
     if (f.pattern) st.pattern = f.pattern.toLowerCase();
     if (f.length) st.length = f.length;
+    var twEl = $("[data-twoword]", root);
+    if (twEl && twEl.checked) st.tw = 1;
     if (mode === "wordle") {
       var boxes = $$("[data-pos]", root);
       var pos = boxes.map(function (b) { return (b.value || ".").toLowerCase(); }).join("");
@@ -581,12 +648,63 @@
     }
   }
 
+  function pairChip(r) {
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.title = "Tap to copy";
+    var w = document.createElement("span");
+    w.className = "chip-word";
+    w.textContent = r.w1 + " " + r.w2;
+    var s = document.createElement("span");
+    s.className = "chip-score";
+    s.textContent = r.score;
+    b.appendChild(w); b.appendChild(s);
+    b.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(r.w1 + " " + r.w2);
+      b.classList.add("copied");
+      setTimeout(function () { b.classList.remove("copied"); }, 700);
+    });
+    return b;
+  }
+
+  function renderPairs(container, pairs, letters) {
+    container.innerHTML = "";
+    var clean = (letters || "").replace(/[^a-zA-Z?]/g, "");
+    if (clean.indexOf("?") !== -1 || clean.length > 13) {
+      container.innerHTML = '<p class="no-results">Two-word mode needs 4–13 letters and no blanks (<strong>?</strong>) — a blank could be any letter, so pairs would not mean much.</p>';
+      return;
+    }
+    if (!pairs.length) {
+      container.innerHTML = '<p class="no-results">No two-word split uses all of those letters. Try the ordinary anagram results — untick Two words above.</p>';
+      return;
+    }
+    var head = document.createElement("p");
+    head.className = "result-count";
+    head.textContent = pairs.length + (pairs.length === 1 ? " pair" : " pairs") + " — every pair uses all your letters exactly once, best score first.";
+    container.appendChild(head);
+    var wrap = document.createElement("div");
+    wrap.className = "chips";
+    pairs.forEach(function (r) { wrap.appendChild(pairChip(r)); });
+    container.appendChild(wrap);
+  }
+
   function runLetters(root) {
     var lettersEl = $("[data-letters]", root);
     var letters = lettersEl.value || "";
     if (letters.replace(/[^a-zA-Z?]/g, "").length < 2) { $("[data-results]", root).innerHTML = ""; return; }
     ensureDict(function () {
       var mode = root.getAttribute("data-mode") || state.mode;
+      var twEl = $("[data-twoword]", root);
+      if (mode === "anagram" && twEl && twEl.checked) {
+        var t2 = performance.now();
+        var pairs = twoWordAnagrams(letters, { game: state.game });
+        var ms2 = performance.now() - t2;
+        renderPairs($("[data-results]", root), pairs, letters);
+        setSpeed(root, ms2);
+        syncURL(root);
+        return;
+      }
       var filters = readFilters(root);
       if (mode === "scrabble" && boardActive(root)) {
         var cells = readCells(root);
@@ -658,6 +776,9 @@
       lettersEl.addEventListener("focus", function () { ensureDict(function () {}); }, { once: true });
     }
     $$("input", root).forEach(function (el) { if (el !== lettersEl) el.addEventListener("input", schedule); });
+    /* Selects (Length above all) fire no 'input' listener of their own here —
+       bind 'change' so changing ONLY a dropdown re-runs the search at once. */
+    $$("select", root).forEach(function (el) { el.addEventListener("change", schedule); });
     $$("[data-pos]", root).forEach(function (box, idx, arr) {
       box.addEventListener("input", function () {
         box.value = (box.value || "").slice(-1).toUpperCase();
@@ -678,6 +799,7 @@
     });
     var lenSel = $("[data-lenfilter]", root);
     if (lenSel && q.length) lenSel.value = String(q.length);
+    if (q.tw) { var twRestore = $("[data-twoword]", root); if (twRestore) twRestore.checked = true; }
     if (q.game) {
       state.game = q.game;
       $$("[data-game]").forEach(function (sel) { sel.value = q.game; });
@@ -694,7 +816,7 @@
       var bwrap = $("[data-board-wrap]", root);
       if (bwrap) bwrap.hidden = false;
     }
-    if ((lettersEl && lettersEl.value) || q.pos || q.include || q.exclude || q.starts || q.ends || q.contains || q.pattern) schedule();
+    if ((lettersEl && lettersEl.value) || q.pos || q.include || q.exclude || q.starts || q.ends || q.contains || q.pattern || q.tw) schedule();
     var form = $("form", root);
     if (form) form.addEventListener("submit", function (e) { e.preventDefault(); schedule(); });
   }
@@ -733,10 +855,12 @@
       sel.addEventListener("change", function () {
         state.game = sel.value;
         $$("[data-tool]").forEach(function (root) {
-          if (!root.hidden) {
-            var mode = root.getAttribute("data-mode") || state.mode;
-            if (mode === "wordle") runWordle(root); else runLetters(root);
-          }
+          /* Only the visible tool re-runs: a hidden homepage panel re-running
+             would also rewrite the shared URL from its own (empty) state. */
+          var panel = root.closest ? root.closest("[data-panel]") : null;
+          if (panel && panel.hidden) return;
+          var mode = root.getAttribute("data-mode") || state.mode;
+          if (mode === "wordle") runWordle(root); else runLetters(root);
         });
       });
     });
