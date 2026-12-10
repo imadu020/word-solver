@@ -1,19 +1,21 @@
 /* Word Solver — ad loader (fleet pattern).
-   Adsterra registration is part of the launch chain: slots stay EMPTY
-   (placeholders) until the site's own invoke keys exist, then they are
-   pasted into ADS_CONFIG below exactly like sibling sites.
-   page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner.
+   Adsterra website 6268044 (registered 10 Dec 2026, Approved) — the site's
+   own invoke keys are pasted into ADS_CONFIG below exactly like sibling sites.
+   page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner ·
+   results-after + page-mid = in-content 300x250 (sharing the site's one
+   300x250 placement key, per CHAIN_OWED step 7).
    No popunder, no social bar — ever. Empty slots remove themselves. */
 window.ADS_CONFIG = {
   slots: {
-    /* "page-top": "<script>atOptions={'key':'PASTE_728x90_KEY','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_728x90_KEY/invoke.js\"></script>", */
-    /* "page-bottom": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://HOST/21/PASTE_NATIVE_KEY/invoke.js\"></script><div id=\"container-PASTE_NATIVE_KEY\"></div>", */
-    /* "results-after": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script>", */
-    /* "page-mid": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script>" */
+    "page-top": "<script>atOptions={'key':'48280d632a2f26c0193c0c3d90f68330','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/48280d632a2f26c0193c0c3d90f68330/invoke.js\"></script>",
+    "page-bottom": "<script>atOptions={'key':'dba8680efc7e1675406824cea65133b6','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/dba8680efc7e1675406824cea65133b6/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/8618d4f7c1b49350ec117c579630de78/invoke.js\"></script><div id=\"container-8618d4f7c1b49350ec117c579630de78\"></div>",
+    "results-after": "<script>atOptions={'key':'dba8680efc7e1675406824cea65133b6','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/dba8680efc7e1675406824cea65133b6/invoke.js\"></script>",
+    "page-mid": "<script>atOptions={'key':'dba8680efc7e1675406824cea65133b6','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/dba8680efc7e1675406824cea65133b6/invoke.js\"></script>"
   },
-  /* Labelled footer Smartlink goes here when the site's key exists:
-     smartlink: "https://HOST/4/PASTE_SMARTLINK_KEY" (rendered in the footer as "Sponsored") */
-  smartlink: ""
+  /* Smartlink (placement 32774507) — rendered in the footer as the labelled
+     "Sponsored" link (see build.py foot()) and used by the genuine-download
+     hook below. */
+  smartlink: "https://araplhn.org/4/98104d3697a93da58edca17336293a6f"
 };
 /* Genuine-download Smartlink hook (the ScholarPath pattern): when a visitor
    clicks a REAL download on this site — the My Lists .txt export — the

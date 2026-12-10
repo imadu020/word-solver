@@ -3,13 +3,16 @@
 STATUS 10 Dec 2026 (queue #34 review, REVIEW_10DEC.md): steps 1–3 are DONE —
 repo pushed, site LIVE at https://word-solver-94j.pages.dev (the recorded
 URL, no suffix), IndexNow submitted for all 74 sitemap URLs (HTTP 202).
-Steps 4–9 below still need the owner's signed-in Chrome / fleet accounts.
+Steps 4–6, 8–9 below still need the owner's signed-in Chrome / fleet accounts.
+Step 7 (Adsterra) is DONE 10 Dec 2026 — see ADS_WIRE_10DEC.md.
 4. **GSC** — create property, verify (account token meta already in every
    head: `4cG-Xgdo_...`), submit sitemap.
 5. **Bing** — add + verify (msvalidate meta already in every head), submit sitemap.
 6. **GA4** — create a property in account "Imad's Websites" (417567704),
    then add the gtag block to `head()` in build.py (marked in code), rebuild, push.
-7. **Adsterra** — register the site under its real live domain (step 2's
+7. **Adsterra** — ✅ DONE 10 Dec 2026 (website 6268044; keys wired per
+   ADS_WIRE_10DEC.md). Original step text kept below for the record:
+   register the site under its real live domain (step 2's
    confirmed URL; adult OFF; NO popunder/social bar) and collect:
    - 728×90 banner invoke key → `page-top` slot
    - 300×250 banner invoke key → `page-bottom` slot

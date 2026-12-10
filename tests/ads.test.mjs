@@ -1,9 +1,10 @@
 // Ads track verification — run AFTER `python3 build.py`:
 //   node tests/ads.test.mjs
-// Covers: ADS_CONFIG stays placeholder-only (no invented keys), the
-// genuine-download Smartlink hook is inert while the constant is empty and
-// once-per-session once a URL exists, and the in-content slot structures
-// are present in the built pages.
+// Covers: ADS_CONFIG carries exactly this site's own registered keys
+// (Adsterra website 6268044, wired 10 Dec 2026 — no invented keys, no
+// popunder/social bar), the genuine-download Smartlink hook is inert while
+// the constant is empty and once-per-session once a URL exists, and the
+// in-content slot structures are present in the built pages.
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -44,17 +45,33 @@ function loadAds(storage) {
   return { sandbox, opened };
 }
 
-/* ---------- config stays placeholder-only ---------- */
+/* ---------- config carries exactly the site's registered keys ---------- */
 const { sandbox, opened } = loadAds(memStorage());
 check("ADS_CONFIG exists", !!sandbox.ADS_CONFIG);
-check("ADS_CONFIG.slots is empty (no invented keys)", Object.keys(sandbox.ADS_CONFIG.slots).length === 0);
-check("ADS_CONFIG.smartlink is empty (inert)", sandbox.ADS_CONFIG.smartlink === "");
-check("placeholder entries exist for results-after and page-mid",
-  adsSrc.includes('"results-after"') && adsSrc.includes('"page-mid"'));
-check("no real invoke URL in ads.js source", !/https:\/\/[a-z0-9.-]+\/\d+\/[0-9a-f]{16,}\/invoke\.js/.test(adsSrc));
+const KEYS = {
+  "page-top": "48280d632a2f26c0193c0c3d90f68330",       /* 728x90, placement 32774545 */
+  "page-bottom": "dba8680efc7e1675406824cea65133b6",   /* 300x250, placement 32774529 */
+  "results-after": "dba8680efc7e1675406824cea65133b6", /* shares the 300x250 placement */
+  "page-mid": "dba8680efc7e1675406824cea65133b6",      /* shares the 300x250 placement */
+};
+const NATIVE_KEY = "8618d4f7c1b49350ec117c579630de78";  /* placement 32774504 */
+check("slots are exactly the four wired slots",
+  JSON.stringify(Object.keys(sandbox.ADS_CONFIG.slots).sort()) ===
+  JSON.stringify(["page-bottom", "page-mid", "page-top", "results-after"]));
+check("every slot invokes its own registered key on bauval.org",
+  Object.entries(KEYS).every(([slot, key]) =>
+    sandbox.ADS_CONFIG.slots[slot].includes(`https://bauval.org/22/${key}/invoke.js`)));
+check("page-bottom also carries the Native placement + container",
+  sandbox.ADS_CONFIG.slots["page-bottom"].includes(`https://bauval.org/21/${NATIVE_KEY}/invoke.js`) &&
+  sandbox.ADS_CONFIG.slots["page-bottom"].includes(`container-${NATIVE_KEY}`));
+check("ADS_CONFIG.smartlink is the site's registered Smartlink",
+  sandbox.ADS_CONFIG.smartlink === "https://araplhn.org/4/98104d3697a93da58edca17336293a6f");
+check("no popunder or social-bar invoke anywhere",
+  !/\/1\/[0-9a-f]{16,}\/invoke\.js/.test(adsSrc) && !/\/14\/[0-9a-f]{16,}/.test(adsSrc));
 
 /* ---------- the download hook is inert while the constant is empty ---------- */
 check("noteGenuineDownload is defined", typeof sandbox.noteGenuineDownload === "function");
+sandbox.ADS_CONFIG.smartlink = "";
 check("inert: returns false with empty smartlink", sandbox.noteGenuineDownload() === false);
 check("inert: window.open never called", opened.length === 0);
 
