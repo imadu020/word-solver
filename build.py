@@ -9,7 +9,7 @@ from collections import defaultdict
 
 BASE = "https://word-solver-94j.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "10 December 2026"
+CHECKED = "11 December 2026"
 
 with open(os.path.join(ROOT, "assets", "data", "words.txt"), encoding="utf-8") as _f:
     WORDS = [w.strip() for w in _f if w.strip()]
@@ -42,8 +42,12 @@ DISCLAIMER = ("Word Solver is a free word-game helper. Its dictionary is built f
 
 def head(title, desc, path, ld_extra="", noindex=False):
     url = BASE + path
-    ld = ('{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"' + BASE + '/"}')
-    robots = '<meta name="robots" content="noindex, follow">' if noindex else ''
+    ld = ('{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"' + BASE + '/",'
+          '"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint",'
+          '"urlTemplate":"' + BASE + '/unscrambler/?letters={search_term_string}"},'
+          '"query-input":"required name=search_term_string"}}')
+    robots = ('<meta name="robots" content="noindex, follow">' if noindex else
+              '<meta name="robots" content="index, follow, max-image-preview:large">')
     canon = '' if noindex else f'<link rel="canonical" href="{url}">'
     # GA property is created in the launch chain; the gtag block is added then (fleet pattern).
     return f"""<!DOCTYPE html>
@@ -51,6 +55,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#33691E">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}{canon}
@@ -62,9 +67,15 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Word Solver — every word your letters can make">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image:alt" content="Word Solver — every word your letters can make">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -240,11 +251,11 @@ def app_ld(name, path):
 
 
 # ------------------------------------------------------------ tool panels
-def _game_select():
-    return """<label class="fld fld-inline">Scoring
+def _game_select(game="scrabble"):
+    return f"""<label class="fld fld-inline">Scoring
   <select data-game>
-    <option value="scrabble" selected>Scrabble</option>
-    <option value="wwf">Words With Friends</option>
+    <option value="scrabble"{" selected" if game == "scrabble" else ""}>Scrabble</option>
+    <option value="wwf"{" selected" if game == "wwf" else ""}>Words With Friends</option>
   </select>
 </label>"""
 
@@ -280,16 +291,16 @@ BOARD_BLOCK = """<div class="board-block">
 TWO_WORD_ROW = """<label class="board-toggle"><input type="checkbox" data-twoword> Two words — split the letters into a pair, like dormitory → dirty room (4–13 letters, no blanks)</label>"""
 
 
-def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=True, board=False):
+def letters_panel(mode, label, placeholder, hint, with_len=False, with_filters=True, board=False, game="scrabble"):
     filters = _filters(with_len) if with_filters else ""
     board_block = BOARD_BLOCK if board else ""
     twoword_block = TWO_WORD_ROW if mode == "anagram" else ""
-    return f"""<div class="tool" data-tool data-mode="{mode}">
+    return f"""<div class="tool" data-tool data-mode="{mode}" data-default-game="{game}">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">{label}
       <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="{placeholder}">
     </label>
-    <div class="tool-row">{_game_select()}</div>
+    <div class="tool-row">{_game_select(game)}</div>
     {filters}
     {board_block}
     {twoword_block}
@@ -314,6 +325,52 @@ def wordle_panel():
     </div>
     {_filters(True)}
     <p class="tool-hint">Candidates update as you type. A letter you mark green or yellow is never treated as grey — exactly how Wordle feedback works. The extra filters below narrow the same candidate list further.</p>
+    {SHARE_ROW}
+    <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
+    <div data-results class="results"></div>
+  </form>
+</div>"""
+
+
+def howto_ld(name, steps):
+    data = {"@context": "https://schema.org", "type": "HowTo", "@type": "HowTo", "name": name,
+            "step": [{"@type": "HowToStep", "position": i + 1, "name": t, "text": d}
+                     for i, (t, d) in enumerate(steps)]}
+    del data["type"]
+    return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+
+
+def checker_panel():
+    return f"""<div class="tool" data-tool data-mode="checker">
+  <form class="tool-form" autocomplete="off">
+    <label class="fld fld-big">Word to check
+      <input type="text" data-check-input maxlength="220" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. qi — or several: qi qat za jo">
+    </label>
+    <div class="tool-row">{_game_select()}</div>
+    <p class="tool-hint">One word, or up to 20 separated by spaces or commas. The verdict is against this site's
+    {COUNT_FMT}-word dictionary — with both games' scores, anagrams and one-letter hooks for every word that is in.</p>
+    {SHARE_ROW}
+    <p class="dict-status" role="status"></p>
+    <p class="speed-line" data-speed role="status"></p>
+    <div data-results class="results"></div>
+  </form>
+</div>"""
+
+
+def crossword_panel():
+    return f"""<div class="tool" data-tool data-mode="crossword">
+  <form class="tool-form" autocomplete="off">
+    <label class="fld fld-big">Pattern — known letters in place
+      <input type="text" data-pattern-input maxlength="15" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. .a..e  (dot or ? = unknown square)">
+    </label>
+    <div class="tool-row">{_game_select()}</div>
+    <div class="filters">
+      <label class="fld">Must also contain <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. r"></label>
+      <label class="fld">Must not contain <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe"></label>
+    </div>
+    <p class="tool-hint">Type the answer's shape exactly as the grid gives it: a letter where you know it,
+    a dot (or ?) where you don't. Every dictionary word that fits appears, best score first.</p>
     {SHARE_ROW}
     <p class="dict-status" role="status"></p>
     <p class="speed-line" data-speed role="status"></p>
@@ -443,6 +500,9 @@ PAGES["index.html"] = page(
   <h2>A daily puzzle, and lists that remember your words.</h2>
   <div class="cards">
     <a class="card" href="/daily-challenge/"><span class="card-title">Daily Challenge</span><span class="card-ex">One seeded puzzle a day from the real {COUNT_FMT}-word dictionary — the same 7 letters for everyone. Find every word hiding in them and keep your streak alive.</span><span class="card-go">Play today's puzzle →</span></a>
+    <a class="card" href="/word-checker/"><span class="card-title">Word Checker</span><span class="card-ex">Is QI a word? Check up to 20 words at once — verdict, both games' scores, anagrams and hooks.</span><span class="card-go">Check a word →</span></a>
+    <a class="card" href="/crossword-solver/"><span class="card-title">Crossword Solver</span><span class="card-ex">Know some letters, not the word? Type the pattern — .a..e — and see every word that fits the grid.</span><span class="card-go">Fit the pattern →</span></a>
+    <a class="card" href="/words-with-friends-helper/"><span class="card-title">Words With Friends Helper</span><span class="card-ex">Your tray scored with Words With Friends tile values from the first letter — blanks, hooks and filters included.</span><span class="card-go">Play your tray →</span></a>
     <a class="card" href="/my-lists/"><span class="card-title">My Lists</span><span class="card-ex">Tap the + on any word in the results above to save it to a named list — your Q-words, your bingos, your study set. Lists live in your browser, free, no account, and export as plain text.</span><span class="card-go">Open My Lists →</span></a>
   </div>
 </section>
@@ -467,6 +527,8 @@ PAGES["index.html"] = page(
     <a class="card" href="/words-starting-with/"><span class="card-title">Words Starting With…</span><span class="card-ex">Every starting letter A–Z, with counts and the highest scorers.</span><span class="card-go">Pick a letter →</span></a>
     <a class="card" href="/words-ending-with/"><span class="card-title">Words Ending With…</span><span class="card-ex">Hooks and endings for every letter A–Z — the back-door plays.</span><span class="card-go">Pick a letter →</span></a>
     <a class="card" href="/scrabble-letter-scores/"><span class="card-title">Letter Scores</span><span class="card-ex">Full Scrabble and Words With Friends tile values, plus the highest-scoring short words.</span><span class="card-go">See the scores →</span></a>
+    <a class="card" href="/q-words-without-u/"><span class="card-title">Q Words Without U</span><span class="card-ex">The complete list from the dictionary — QI, QAT, QOPH and every longer escape from a Q with no U.</span><span class="card-go">Save the Q →</span></a>
+    <a class="card" href="/how-to-unscramble-words/"><span class="card-title">How to Unscramble Words</span><span class="card-ex">The method behind the tool: endings first, vowel clusters, blank tiles and worked examples with real counts.</span><span class="card-go">Learn the method →</span></a>
     <a class="card" href="/wordle-helper/"><span class="card-title">Wordle Helper</span><span class="card-ex">Stuck on today's Wordle? Enter the greens, yellows and greys and see every candidate left.</span><span class="card-go">Solve it →</span></a>
   </div>
 </section>
@@ -506,6 +568,12 @@ PAGES["unscrambler/index.html"] = page(
     <div class="step"><strong>Keep the short words</strong>The 2- and 3-letter words at the bottom of your results are the ones that win tight games. The full <a href="/2-letter-words/">2-letter list</a> is worth memorising.</div>
   </div>
 </section>
+<section><h2>Not a rack — a pattern or a single word?</h2>
+  <p>If you know where some letters sit but not which tiles you hold, the
+  <a href="/crossword-solver/">crossword solver</a> fits words to a pattern like .a..e.
+  If you only need a verdict on one word, the <a href="/word-checker/">word checker</a> answers
+  with scores, anagrams and hooks. And the <a href="/how-to-unscramble-words/">unscrambling guide</a>
+  teaches the method the tool automates.</p></section>
 <section><h2>Common questions</h2>{faq_html(FAQS[:4])}</section>""",
     faq_ld(FAQS[:4]) + app_ld("Word Unscrambler", "/unscrambler/"))
 
@@ -577,10 +645,281 @@ PAGES["scrabble-word-finder/index.html"] = page(
     <div class="step"><strong>Play the board, not just the rack</strong>Switch on Board mode in the finder, mark the DL/TL/DW/TW squares your word will cross, and every play is re-ranked by its true board score — a 20-point word on a triple-word square beats a 30-point word on plain tiles.</div>
     <div class="step"><strong>Share the exact search</strong>Every search writes itself into the page link — copy it and whoever opens it sees the same rack, filters and board, restored exactly.</div>
   </div>
+  <p>Playing the other game? The <a href="/words-with-friends-helper/">Words With Friends helper</a>
+  scores with that game's tile values instead, and the <a href="/q-words-without-u/">Q-without-U list</a>
+  is the page to bookmark before your next rack with no U in it.</p>
   <p class="small">Scrabble is a trademark of Hasbro (US/Canada) and Mattel (elsewhere); Words With Friends is a trademark of Zynga. This is an independent helper, not affiliated with any of them.</p>
 </section>
 <section><h2>Common questions</h2>{faq_html([FAQS[1], FAQS[2], FAQS[3]])}</section>""",
     faq_ld([FAQS[1], FAQS[2], FAQS[3]]) + app_ld("Scrabble Word Finder", "/scrabble-word-finder/"))
+
+
+# ------------------------------------------------------------ query-driven pages (11 Dec)
+def _subwords(rack):
+    wild = rack.count("?")
+    have = {c: rack.count(c) for c in set(rack.replace("?", ""))}
+    out = []
+    for w in WORDS:
+        if len(w) > len(rack):
+            continue
+        deficit = 0
+        for c in set(w):
+            need = w.count(c) - have.get(c, 0)
+            if need > 0:
+                deficit += need
+                if deficit > wild:
+                    break
+        if deficit <= wild:
+            out.append(w)
+    return out
+
+
+def _pattern_words(pat):
+    return [w for w in WORDS if len(w) == len(pat)
+            and all(p == "." or p == w[i] for i, p in enumerate(pat))]
+
+
+_wwf_example = _subwords("friends")
+_wwf_top = sorted(_wwf_example, key=lambda w: (-score(w, WWF), w))[:12]
+_wwf_faqs = [
+    ("Is this a Words With Friends cheat?",
+     "People search for a 'cheat', but there are no cheat codes for the game — this is a word finder: "
+     "you type your own tiles and it lists the words they can make, scored with Words With Friends values. "
+     "Whether outside help is fair is between you and the person you are playing; many players use a finder "
+     "to learn, or agree on it before the game."),
+    ("Does the score include the 35-point bonus?",
+     "No. The score on each word is its tile value only, with blank-covered letters scoring 0. Playing all "
+     "seven tiles adds the game's 35-point bonus on top, and board premium squares multiply further — "
+     "the finder shows the honest base so you can add what your board gives you."),
+    ("How do blank tiles work here?",
+     "Type ? for each blank. Every word the blank can complete is found, and the letter it stands for "
+     "scores 0, exactly as in the game."),
+    ("Is this the official Words With Friends dictionary?",
+     "No. The dictionary is built from public-domain word lists (see the About page) and covers the standard "
+     "vocabulary, but Zynga's own list is theirs and changes over time. If the game rejects a word, the game is right."),
+]
+PAGES["words-with-friends-helper/index.html"] = page(
+    "Words With Friends Helper — Best Words From Your Tiles",
+    "Words With Friends word finder scored with WWF tile values: type your tray (use ? for blanks) and get every playable word, best first. Free, no sign-up.",
+    "/words-with-friends-helper/", f"""
+<section class="hero">
+  <p class="kicker">Words With Friends Helper</p>
+  <h1>Your tray, scored the Words With Friends way</h1>
+  <p class="lede">Same letters, different game: a J is 10 here (8 in Scrabble), a U is 2 (not 1),
+  and playing all seven tiles earns 35 bonus points. This finder is preset to Words With Friends
+  values from the first keystroke — type your tray and every word it can make appears, best first.</p>
+</section>
+{letters_panel("unscramble", "Your tiles", "e.g. friends? (use ? for a blank tile)",
+               "Every word your tiles can make, grouped longest first, scored with Words With Friends values. "
+               "Use Starts with / Ends with / Contains to hook onto a letter already on the board — include that board letter in your tiles too.",
+               with_len=True, game="wwf")}
+<div class="ad-slot" data-slot="results-after"></div>
+<section>
+  <h2>A worked tray: FRIENDS</h2>
+  <p>The tray F-R-I-E-N-D-S makes <strong>{len(_wwf_example)} words</strong> in this dictionary, including four
+  seven-tile plays. The best base scores are below — remember the 35-point bonus lands on top of any
+  word that uses all seven tiles, before board premiums.</p>
+  {chips(_wwf_top, WWF)}
+  <h2>Words With Friends letter values</h2>
+  {score_table_html(WWF, "Tile values")}
+  <p>Where the games part company: B, C, M and P are 4 here against 3 in Scrabble; J is 10 against 8;
+  L, N and U are 2 against 1; V is 5 against 4. H and Y go the other way — 3 here, 4 in Scrabble.
+  The full side-by-side is on the <a href="/scrabble-letter-scores/">letter scores page</a>, and the
+  <a href="/scrabble-word-finder/">Scrabble finder</a> adds board-mode premium scoring for that game.</p>
+  <p class="small">Words With Friends is a trademark of Zynga. This is an independent helper, not affiliated with Zynga.</p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_wwf_faqs)}</section>""",
+    faq_ld(_wwf_faqs) + app_ld("Words With Friends Helper", "/words-with-friends-helper/"))
+
+_checker_faqs = [
+    ("Is QI a valid word?",
+     "Yes — QI is in the dictionary, worth 11 points in both Scrabble and Words With Friends, and its plural "
+     "QIS is a word too. It is the only two-letter Q word, which is why it rescues so many racks. "
+     "The full escape list is on the Q-without-U page."),
+    ("What does 'not in this dictionary' mean?",
+     "Exactly that: the word is not among the " + COUNT_FMT + " words this site checks against. It may still be "
+     "a real word your game accepts (official lists differ and change), or it may not be a word at all. "
+     "For a ruling, your game's official list decides — this checker never pretends to be it."),
+    ("What are hooks?",
+     "The one-letter extensions that are also words: CAT hooks to SCAT in front and CATA, CATE and CATS at the "
+     "back. Hooks are how a word already on the board becomes a second scoring play, so the checker lists "
+     "every front and back hook for each word you check."),
+    ("Can I check several words at once?",
+     "Yes — type up to 20 words separated by spaces or commas and each gets its own verdict, scores, "
+     "anagrams and hooks. The whole check is written into the page link, so you can send it to whoever "
+     "you are arguing with."),
+]
+PAGES["word-checker/index.html"] = page(
+    "Word Checker — Is It a Word? Scores, Anagrams & Hooks",
+    f"Check any word against a {COUNT_FMT}-word dictionary: verdict, Scrabble and Words With Friends scores, anagrams and hooks. Check up to 20 words at once.",
+    "/word-checker/", f"""
+<section class="hero">
+  <p class="kicker">Word Checker</p>
+  <h1>Is it a word? <span>Check it properly.</span></h1>
+  <p class="lede">Type a word — or up to 20 — and get the verdict against the {COUNT_FMT}-word dictionary,
+  both games' scores, every anagram, and the hooks that extend it by one letter. Settling the
+  QI argument takes about a second.</p>
+</section>
+{checker_panel()}
+<div class="ad-slot" data-slot="results-after"></div>
+<section>
+  <h2>Try the famous ones</h2>
+  <p><a href="/word-checker/?letters=qi">QI</a> (11 points, and QIS behind it),
+  <a href="/word-checker/?letters=za">ZA</a> (also 11), <a href="/word-checker/?letters=jo">JO</a> (9) and
+  <a href="/word-checker/?letters=xu">XU</a> (8) are the short words that win tight games — all
+  {len(BY_LEN[2])} two-letter words are listed on the <a href="/2-letter-words/">2-letter page</a>.
+  Checking a rack instead of a word? The <a href="/unscrambler/">unscrambler</a> finds everything
+  your letters can make, and the <a href="/q-words-without-u/">Q-without-U list</a> covers the worst rack of all.</p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_checker_faqs)}</section>""",
+    faq_ld(_checker_faqs) + app_ld("Word Checker", "/word-checker/"))
+
+_cross_example = _pattern_words(".a..e")
+_cross_top = sorted(_cross_example, key=lambda w: (-score(w), w))[:18]
+_cross_faqs = [
+    ("How do I type a crossword pattern?",
+     "One character per square: the letter where you know it, a dot or question mark where you don't. "
+     "A five-letter answer with A second and E last is .a..e. Results update as you type."),
+    ("Can I narrow it further?",
+     "Yes. 'Must also contain' forces letters into every result and 'Must not contain' bans letters you "
+     "have already ruled out from crossing answers. Combined with the pattern, most grids collapse to a "
+     "handful of candidates."),
+    ("How is this different from the unscrambler?",
+     "The unscrambler starts from tiles you hold and finds words they can spell. The crossword solver "
+     "starts from the grid — known letters in known places — and finds words that fit, whatever tiles "
+     "that takes. Use the one that matches what you know."),
+    ("Why is a word I expected missing?",
+     "The dictionary holds " + COUNT_FMT + " words from public-domain lists; very new coinages, proper names "
+     "and multi-word answers are not in it. If your grid wants a name or a phrase, no word list will save you — "
+     "the crossing clues will."),
+]
+PAGES["crossword-solver/index.html"] = page(
+    "Crossword Solver — Words That Fit Your Pattern",
+    f"Crossword pattern solver: type the known letters with dots for unknown squares (.a..e) and get every fitting word from a {COUNT_FMT}-word dictionary.",
+    "/crossword-solver/", f"""
+<section class="hero">
+  <p class="kicker">Crossword Solver</p>
+  <h1>Know some letters? <span>Fit the grid.</span></h1>
+  <p class="lede">Type the pattern exactly as the crossword gives it — known letters in place, a dot
+  for each unknown square — and every dictionary word that fits appears instantly, best score first.</p>
+</section>
+{crossword_panel()}
+<div class="ad-slot" data-slot="results-after"></div>
+<section>
+  <h2>A worked pattern: .A..E</h2>
+  <p>Five letters, A second, E last: <strong>{len(_cross_example)} words</strong> fit, from everyday
+  answers to crosswordese. The highest scorers are below; add a 'must not contain' letter or two from
+  your crossing answers and the list usually collapses to the one you need. Stuck on a five-letter
+  daily instead? The <a href="/wordle-helper/">Wordle helper</a> speaks greens, yellows and greys.</p>
+  {chips(_cross_top)}
+</section>
+<section><h2>Common questions</h2>{faq_html(_cross_faqs)}</section>""",
+    faq_ld(_cross_faqs) + app_ld("Crossword Solver", "/crossword-solver/"))
+
+_q_all = [w for w in WORDS if "q" in w and "qu" not in w]
+_q_groups = "".join(
+    f"<h3>{n} letters ({len([w for w in _q_all if len(w) == n])})</h3>"
+    + chips(sorted([w for w in _q_all if len(w) == n], key=lambda w: (-score(w), w)))
+    for n in range(2, 16) if any(len(w) == n for w in _q_all))
+_q_faqs = [
+    ("What is the shortest Q word without U?",
+     "QI — two letters, 11 points, and its plural QIS is a word as well. It is the single most useful "
+     "escape from a Q with no U on the rack."),
+    ("Are all of these playable in my game?",
+     "Not necessarily, and this page does not claim they are. The list is every Q-without-QU word in this "
+     "site's dictionary, which includes a few abbreviation and name-derived entries (FAQ, QCD, QED, IRAQ) "
+     "that most game lists reject. The dependable plays — QI, QAT, QIS, SUQ, QAID, QOPH, QANAT, TRANQ — "
+     "are the ones to learn; check any doubtful word in the word checker and let your game's list rule."),
+    ("What if I have the U as well?",
+     "Then the Q becomes an asset: QUIZ (22), QUACK (20) and QUARTZ (24) convert it into one of the "
+     "best plays on the board. Type the rack into the unscrambler and every option appears, scored."),
+]
+PAGES["q-words-without-u/index.html"] = page(
+    "Q Words Without U — The Complete List With Scores",
+    f"Every Q-without-U word in the dictionary ({len(_q_all)} words): QI, QAT, QOPH, QAID, QANAT and the rest, grouped by length with Scrabble scores.",
+    "/q-words-without-u/", f"""
+<section class="hero">
+  <p class="kicker">Q Without U</p>
+  <h1>Q, no U, no problem</h1>
+  <p class="lede">There are <strong>{len(_q_all)} words</strong> in the {COUNT_FMT}-word dictionary with a Q
+  that is not followed by a U. Learn the short ones and the most feared tile in the bag becomes
+  11 points waiting for a vowel.</p>
+  {tiles_sm("qi")}
+</section>
+<section>
+  <h2>The complete list, by length</h2>
+  {_q_groups}
+  <p>Scores are Scrabble tile values. A few entries (FAQ, QCD, QED, IRAQ and friends) come from the
+  dictionary's public-domain sources as abbreviations or name-derived words — most game lists reject
+  those, so treat the short dependable set — <strong>QI, QAT, QIS, SUQ, QAID, QOPH, QANAT, TRANQ</strong> —
+  as the plays to memorise, and verify anything else in the <a href="/word-checker/">word checker</a>
+  before you stake a turn on it. The <a href="/scrabble-letter-scores/">letter scores page</a> has the
+  tile values behind these numbers, and the <a href="/scrabble-word-finder/">Scrabble finder</a> will
+  tell you what your actual rack makes.</p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_q_faqs)}</section>""",
+    faq_ld(_q_faqs))
+
+_listen_all = _subwords("listen")
+_listen_exact = sorted(w for w in _listen_all if len(w) == 6)
+_jumble_all = _subwords("jumbl?")
+_guide_steps = [
+    ("Type every letter you have", "Order does not matter. Type ? for each blank tile or unknown letter; the letter a blank covers scores 0."),
+    ("Read longest first", "Full-length words (the anagrams and bingos) sit at the top, grouped by length with the best score first inside each group."),
+    ("Filter to the board or grid", "Starts with, Ends with, Contains and Pattern aim the list at a hook, a crossing letter or a known shape instead of scrolling everything."),
+    ("Check before you play", "Tap a word to copy it, save it with the + button, or run it through the word checker for its hooks."),
+]
+_guide_faqs = [
+    ("How do I unscramble a word with a blank tile?",
+     "Type ? where the blank sits. JUMBL? finds " + str(len(_jumble_all)) + " words in this dictionary, JUMBLE "
+     "among them — and the letter the blank covers scores 0, so the score shown is the score you get."),
+    ("What is the difference between unscrambling and anagrams?",
+     "An anagram uses every letter exactly once: LISTEN gives " + ", ".join(w.upper() for w in _listen_exact) +
+     ". Unscrambling also finds every shorter word inside the letters — " + str(len(_listen_all)) +
+     " words from LISTEN in total. Puzzles want anagrams; games want the unscrambler."),
+    ("Can I unscramble without a tool?",
+     "Yes — the method below is the tool's logic done by hand: strip common endings, cluster the vowels, "
+     "keep letter pairs like TH, CH and QU together, and check the short words first. It is slower, "
+     "but it is how strong players warm up."),
+]
+PAGES["how-to-unscramble-words/index.html"] = page(
+    "How to Unscramble Words — Method, Blanks & Examples",
+    "How to unscramble letters into words: the endings-first method, blank tiles, worked examples with real counts, and the free unscrambler that automates it.",
+    "/how-to-unscramble-words/", f"""
+<section class="hero">
+  <p class="kicker">Guide</p>
+  <h1>How to unscramble words</h1>
+  <p class="lede">A jumble of letters hides more words than anyone sees at a glance — LISTEN alone
+  contains <strong>{len(_listen_all)} words</strong> in this dictionary. Here is the method, with and
+  without the tool, and the exact counts to prove it.</p>
+</section>
+<section>
+  <h2>With the unscrambler (ten seconds)</h2>
+  <div class="steps">
+    <div class="step"><strong>1 · Type every letter</strong>Order does not matter, capitals do not matter. Type <strong>?</strong> for each blank tile or unknown letter.</div>
+    <div class="step"><strong>2 · Read longest first</strong>Results group by length, best score first inside each group — the bingo or full anagram is at the top.</div>
+    <div class="step"><strong>3 · Filter to the job</strong>Starts with / Ends with / Contains / Pattern aim at a board hook or a grid shape; Length narrows to one size.</div>
+    <div class="step"><strong>4 · Copy or save</strong>Tap any word to copy it, or tap + to keep it in <a href="/my-lists/">My Lists</a> for study.</div>
+  </div>
+  <p><a class="btn" href="/unscrambler/">Open the unscrambler</a></p>
+  <h2>Worked example: LISTEN</h2>
+  <p>The six letters make {len(_listen_all)} words. The exact anagrams — every letter used — are
+  {", ".join(w.upper() for w in _listen_exact)}. Everything shorter (TIN, LIE, SENT, INLET and dozens
+  more) is what the <a href="/anagram-solver/">anagram solver</a> hides and the
+  <a href="/unscrambler/?letters=listen">unscrambler</a> shows. Add a blank — JUMBL? — and
+  {len(_jumble_all)} words appear, JUMBLE included, with the blank's letter scoring 0.</p>
+  <h2>By hand, the way strong players do it</h2>
+  <div class="steps">
+    <div class="step"><strong>Strip the endings first</strong>-ING, -ED, -ER, -EST and -S are the usual suspects. Set those letters aside and unscramble the smaller core that remains.</div>
+    <div class="step"><strong>Cluster vowels and consonants</strong>Almost every syllable alternates consonant–vowel. Two piles, then alternate, surfaces candidates fast.</div>
+    <div class="step"><strong>Keep pairs together</strong>TH, CH, SH, CK, QU and EE travel as units. Spotting one pair turns a 7-letter scramble into a 6-unit puzzle.</div>
+    <div class="step"><strong>Find short words first</strong>Three short finds warm up pattern recognition and often reveal the long word for free. The <a href="/2-letter-words/">2-letter list</a> is the backbone.</div>
+    <div class="step"><strong>Mind the heavy tiles</strong>Q without U has its own escape list — <a href="/q-words-without-u/">QI, QAT, QOPH and friends</a>. J, X and Z want a vowel and a premium square.</div>
+    <div class="step"><strong>Check the doubtful ones</strong>The <a href="/word-checker/">word checker</a> gives the verdict, both scores and the hooks before you commit the play.</div>
+  </div>
+</section>
+<section><h2>Common questions</h2>{faq_html(_guide_faqs)}</section>""",
+    faq_ld(_guide_faqs) + howto_ld("How to unscramble words", _guide_steps))
 
 
 # ------------------------------------------------------------ letter scores
@@ -617,7 +956,7 @@ PAGES["scrabble-letter-scores/index.html"] = page(
   <p>There are {len(_q_no_u)} words in the dictionary with a Q that is not followed by a U. The short ones
   are the plays that matter:</p>
   {chips([w for w in _q_no_u if len(w) <= 5][:36])}
-  <p class="small">Find the rest in the <a href="/unscrambler/?contains=q">unscrambler, filtered to Q words</a>.</p>
+  <p class="small">The <a href="/q-words-without-u/">complete Q-without-U list</a> has all of them by length; or find plays for your rack in the <a href="/unscrambler/?contains=q">unscrambler, filtered to Q words</a>.</p>
 </section>""")
 
 # ------------------------------------------------------------ 2-letter words

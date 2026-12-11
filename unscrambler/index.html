@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#33691E">
 <title>Word Unscrambler — Unscramble Letters Instantly | Word Solver</title>
 <meta name="description" content="Unscramble any letters instantly: type them (use ? for blank tiles) and get every word, grouped by length with Scrabble & Words With Friends scores.">
-<link rel="canonical" href="https://word-solver-94j.pages.dev/unscrambler/">
+<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://word-solver-94j.pages.dev/unscrambler/">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <meta property="og:type" content="website">
@@ -14,9 +15,15 @@
 <meta property="og:description" content="Unscramble any letters instantly: type them (use ? for blank tiles) and get every word, grouped by length with Scrabble & Words With Friends scores.">
 <meta property="og:url" content="https://word-solver-94j.pages.dev/unscrambler/">
 <meta property="og:image" content="https://word-solver-94j.pages.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Word Solver — every word your letters can make">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Word Unscrambler — Unscramble Letters Instantly | Word Solver">
 <meta name="twitter:description" content="Unscramble any letters instantly: type them (use ? for blank tiles) and get every word, grouped by length with Scrabble & Words With Friends scores.">
+<meta name="twitter:image" content="https://word-solver-94j.pages.dev/assets/og.png">
+<meta name="twitter:image:alt" content="Word Solver — every word your letters can make">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -27,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"https://word-solver-94j.pages.dev/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"https://word-solver-94j.pages.dev/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://word-solver-94j.pages.dev/unscrambler/?letters={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words can Word Solver find?", "acceptedAnswer": {"@type": "Answer", "text": "The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text \u2014 we trimmed the never-used tail instead of padding the count."}}, {"@type": "Question", "name": "Is QI a valid word?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand \u2014 older dictionaries miss them."}}, {"@type": "Question", "name": "What does the ? mean when I type my letters?", "acceptedAnswer": {"@type": "Answer", "text": "A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 \u2014 the score shown already accounts for that."}}, {"@type": "Question", "name": "Is this the official Scrabble dictionary?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Unscrambler", "url": "https://word-solver-94j.pages.dev/unscrambler/", "applicationCategory": "GameApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Word Solver", "item": "https://word-solver-94j.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Word Unscrambler", "item": "https://word-solver-94j.pages.dev/unscrambler/"}]}</script>
 </head>
 <body>
@@ -46,7 +53,7 @@
   <p class="lede">Type the letters in any order — results appear as you type, grouped longest first.
   Use <strong>?</strong> for blank tiles; letters a blank covers score 0, exactly as they should.</p>
 </section>
-<div class="tool" data-tool data-mode="unscramble">
+<div class="tool" data-tool data-mode="unscramble" data-default-game="scrabble">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Your letters
       <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. tcaer? (use ? for a blank tile)">
@@ -85,7 +92,13 @@
     <div class="step"><strong>Keep the short words</strong>The 2- and 3-letter words at the bottom of your results are the ones that win tight games. The full <a href="/2-letter-words/">2-letter list</a> is worth memorising.</div>
   </div>
 </section>
-<section><h2>Common questions</h2><h3>How many words can Word Solver find?</h3><p>The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text — we trimmed the never-used tail instead of padding the count.</p><h3>Is QI a valid word?</h3><p>Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand — older dictionaries miss them.</p><h3>What does the ? mean when I type my letters?</h3><p>A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 — the score shown already accounts for that.</p><h3>Is this the official Scrabble dictionary?</h3><p>No — and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word.</p></section><section><h2>Related pages</h2><ul class="notes"><li><a href="/anagram-solver/">Anagram Solver</a></li><li><a href="/wordle-helper/">Wordle Helper</a></li><li><a href="/scrabble-word-finder/">Scrabble Word Finder</a></li><li><a href="/scrabble-letter-scores/">Scrabble & Words With Friends Letter Scores</a></li><li><a href="/2-letter-words/">2-Letter Words</a></li></ul></section>
+<section><h2>Not a rack — a pattern or a single word?</h2>
+  <p>If you know where some letters sit but not which tiles you hold, the
+  <a href="/crossword-solver/">crossword solver</a> fits words to a pattern like .a..e.
+  If you only need a verdict on one word, the <a href="/word-checker/">word checker</a> answers
+  with scores, anagrams and hooks. And the <a href="/how-to-unscramble-words/">unscrambling guide</a>
+  teaches the method the tool automates.</p></section>
+<section><h2>Common questions</h2><h3>How many words can Word Solver find?</h3><p>The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text — we trimmed the never-used tail instead of padding the count.</p><h3>Is QI a valid word?</h3><p>Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand — older dictionaries miss them.</p><h3>What does the ? mean when I type my letters?</h3><p>A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 — the score shown already accounts for that.</p><h3>Is this the official Scrabble dictionary?</h3><p>No — and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word.</p></section><section><h2>Related pages</h2><ul class="notes"><li><a href="/anagram-solver/">Anagram Solver</a></li><li><a href="/wordle-helper/">Wordle Helper</a></li><li><a href="/scrabble-word-finder/">Scrabble Word Finder</a></li><li><a href="/words-with-friends-helper/">Words With Friends Helper</a></li><li><a href="/word-checker/">Word Checker</a></li></ul></section>
 <div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters">
@@ -95,7 +108,7 @@
 
 <footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 10 December 2026.</p>
+  <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
   </div>

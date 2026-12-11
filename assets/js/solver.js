@@ -79,6 +79,7 @@
       counts[len] = buf;
     });
     DICT = { byLen: byLen, counts: counts, total: totalWords };
+    SIG = null; SET = null;
     return DICT;
   }
 
@@ -181,6 +182,7 @@
      and at most 13 letters, where the pair search stays instant. Each
      pair is returned once, best combined score first. */
   var SIG = null;
+  var SET = null;
   function sigIndex() {
     if (SIG) return SIG;
     SIG = {};
@@ -233,6 +235,72 @@
     }
     out.sort(function (x, y) { return y.score - x.score || (x.w1 < y.w1 ? -1 : x.w1 > y.w1 ? 1 : (x.w2 < y.w2 ? -1 : 1)); });
     return out.slice(0, 300);
+  }
+
+
+  /* ---------------- word checker + crossword pattern search ----------------
+     checkWord answers "is this a word?" against THIS dictionary only (never
+     an official game list), with both games' scores, exact anagrams, and
+     hooks: the one-letter front/back extensions that are also words.
+     patternSearch is the crossword job: known letters in place, '.'/'?'/'_'
+     for each unknown square; optional contains/exclude letters on top. */
+  function dictSet() {
+    if (SET) return SET;
+    SET = {};
+    Object.keys(DICT.byLen).forEach(function (len) {
+      DICT.byLen[len].forEach(function (w) { SET[w] = true; });
+    });
+    return SET;
+  }
+
+  function checkWord(word) {
+    if (!DICT) throw new Error("dictionary not loaded");
+    word = (word || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (!word) return null;
+    var set = dictSet();
+    var valid = !!set[word];
+    var anagrams = [];
+    if (valid) {
+      var sig = word.split("").sort().join("");
+      anagrams = (sigIndex()[sig] || []).filter(function (w) { return w !== word; }).slice().sort();
+    }
+    var front = [], back = [];
+    for (var i = 0; i < 26; i++) {
+      var c = String.fromCharCode(97 + i);
+      if (set[c + word]) front.push(c + word);
+      if (set[word + c]) back.push(word + c);
+    }
+    return { word: word, valid: valid, length: word.length,
+             scrabble: scoreWord(word, "scrabble"), wwf: scoreWord(word, "wwf"),
+             anagrams: anagrams, frontHooks: front, backHooks: back };
+  }
+
+  function checkWords(text) {
+    var parts = (text || "").toLowerCase().split(/[^a-z]+/).filter(Boolean).slice(0, 20);
+    return parts.map(checkWord);
+  }
+
+  function patternSearch(pattern, opts) {
+    if (!DICT) throw new Error("dictionary not loaded");
+    opts = opts || {};
+    var game = opts.game || "scrabble";
+    pattern = (pattern || "").toLowerCase().replace(/\?/g, ".").replace(/[^a-z._*]/g, "");
+    if (pattern.length < 2 || pattern.length > 15) return [];
+    if (!/[a-z]/.test(pattern)) return [];
+    var contains = (opts.contains || "").toLowerCase().replace(/[^a-z]/g, "");
+    var exclude = (opts.exclude || "").toLowerCase().replace(/[^a-z]/g, "");
+    var bucket = DICT.byLen[pattern.length] || [], out = [];
+    for (var j = 0; j < bucket.length; j++) {
+      var w = bucket[j];
+      if (!patternMatch(w, pattern)) continue;
+      var ok = true;
+      for (var i = 0; i < contains.length; i++) if (w.indexOf(contains[i]) === -1) { ok = false; break; }
+      if (!ok) continue;
+      for (var k = 0; k < exclude.length; k++) if (w.indexOf(exclude[k]) !== -1) { ok = false; break; }
+      if (ok) out.push({ word: w, score: scoreWord(w, game) });
+    }
+    out.sort(function (a, b) { return b.score - a.score || (a.word < b.word ? -1 : 1); });
+    return out;
   }
 
   /* ---------------- board-aware Scrabble helper ----------------
@@ -404,6 +472,7 @@
   var api = { SCRABBLE: SCRABBLE, WWF: WWF, PREMIUMS: PREMIUMS, scoreWord: scoreWord,
               loadDictionary: loadDictionary, unscramble: unscramble, twoWordAnagrams: twoWordAnagrams,
               wordleFilter: wordleFilter, patternMatch: patternMatch,
+              checkWord: checkWord, checkWords: checkWords, patternSearch: patternSearch,
               passesFilters: passesFilters, scorePlay: scorePlay, boardSearch: boardSearch,
               buildQuery: buildQuery, parseQuery: parseQuery,
               encodeBoard: encodeBoard, decodeBoard: decodeBoard,
@@ -590,12 +659,18 @@
     var st = { mode: mode, game: state.game };
     var lettersEl = $("[data-letters]", root);
     if (lettersEl && lettersEl.value) st.letters = lettersEl.value.toLowerCase();
+    var checkEl = $("[data-check-input]", root);
+    if (checkEl && checkEl.value) st.letters = checkEl.value.toLowerCase();
+    var patEl = $("[data-pattern-input]", root);
+    if (patEl && patEl.value) st.pattern = patEl.value.toLowerCase();
     var f = readFilters(root);
     if (f.starts) st.starts = f.starts.toLowerCase();
     if (f.ends) st.ends = f.ends.toLowerCase();
     if (f.contains) st.contains = f.contains.toLowerCase();
     if (f.pattern) st.pattern = f.pattern.toLowerCase();
     if (f.length) st.length = f.length;
+    var excEl = $("[data-exclude]", root);
+    if (excEl && excEl.value && mode !== "wordle") st.exclude = excEl.value.toLowerCase();
     var twEl = $("[data-twoword]", root);
     if (twEl && twEl.checked) st.tw = 1;
     if (mode === "wordle") {
@@ -745,15 +820,120 @@
     });
   }
 
+
+  function chipRow(words, game) {
+    var wrap = document.createElement("div");
+    wrap.className = "chips";
+    words.forEach(function (w) { wrap.appendChild(chip({ word: w, score: scoreWord(w, game) })); });
+    return wrap;
+  }
+
+  function renderCheck(container, results) {
+    container.innerHTML = "";
+    results.forEach(function (r) {
+      var card = document.createElement("section");
+      card.className = "check-card" + (r.valid ? " is-word" : " not-word");
+      var h = document.createElement("h3");
+      h.textContent = r.valid ? "✓ " + r.word.toUpperCase() + " is in the dictionary"
+                              : "✗ " + r.word.toUpperCase() + " is not in this dictionary";
+      card.appendChild(h);
+      var meta = document.createElement("p");
+      meta.className = "check-meta";
+      meta.textContent = r.length + " letters · Scrabble " + r.scrabble + " points · Words With Friends " +
+        r.wwf + " points" + (r.valid ? "" : " (score shown for the letters only — a word your game rejects scores nothing)");
+      card.appendChild(meta);
+      if (r.anagrams.length) {
+        var ah = document.createElement("h4"); ah.textContent = "Anagrams of " + r.word;
+        card.appendChild(ah); card.appendChild(chipRow(r.anagrams, state.game));
+      }
+      if (r.frontHooks.length || r.backHooks.length) {
+        var hh = document.createElement("h4"); hh.textContent = "Hooks — add one letter and stay a word";
+        card.appendChild(hh);
+        if (r.frontHooks.length) {
+          var fp = document.createElement("p"); fp.className = "check-meta";
+          fp.textContent = "In front: " + r.frontHooks.join(", ").toUpperCase();
+          card.appendChild(fp);
+        }
+        if (r.backHooks.length) {
+          var bp = document.createElement("p"); bp.className = "check-meta";
+          bp.textContent = "At the back: " + r.backHooks.join(", ").toUpperCase();
+          card.appendChild(bp);
+        }
+      }
+      container.appendChild(card);
+    });
+  }
+
+  function runChecker(root) {
+    var input = $("[data-check-input]", root);
+    var text = input ? input.value : "";
+    if (!/[a-zA-Z]/.test(text)) { $("[data-results]", root).innerHTML = ""; return; }
+    ensureDict(function () {
+      var t0 = performance.now();
+      var results = checkWords(text);
+      var ms = performance.now() - t0;
+      renderCheck($("[data-results]", root), results);
+      setSpeed(root, ms);
+      syncURL(root);
+    });
+  }
+
+  function runCrossword(root) {
+    var input = $("[data-pattern-input]", root);
+    var pattern = input ? input.value : "";
+    if (pattern.replace(/[^a-zA-Z._*?]/g, "").length < 2) { $("[data-results]", root).innerHTML = ""; return; }
+    ensureDict(function () {
+      var t0 = performance.now();
+      var words = patternSearch(pattern, {
+        game: state.game,
+        contains: ($("[data-contains]", root) || {}).value || "",
+        exclude: ($("[data-exclude]", root) || {}).value || ""
+      });
+      var ms = performance.now() - t0;
+      var container = $("[data-results]", root);
+      container.innerHTML = "";
+      if (!words.length) {
+        container.innerHTML = '<p class="no-results">No dictionary word fits that pattern. Check the known letters — use <strong>.</strong> or <strong>?</strong> for each unknown square, and make sure at least one letter is known.</p>';
+      } else {
+        var head = document.createElement("p");
+        head.className = "result-count";
+        head.textContent = words.length + (words.length === 1 ? " word fits" : " words fit") + " — best score first.";
+        container.appendChild(head);
+        var wrap = document.createElement("div"); wrap.className = "chips";
+        var SHOW = 240;
+        words.slice(0, SHOW).forEach(function (r) { wrap.appendChild(chip(r)); });
+        container.appendChild(wrap);
+        if (words.length > SHOW) {
+          var btn = document.createElement("button");
+          btn.className = "btn ghost show-all";
+          btn.textContent = "Show all " + words.length + " words";
+          btn.addEventListener("click", function () {
+            words.slice(SHOW).forEach(function (r) { wrap.appendChild(chip(r)); });
+            btn.remove();
+          });
+          container.appendChild(btn);
+        }
+      }
+      setSpeed(root, ms);
+      syncURL(root);
+    });
+  }
+
+  function runTool(root) {
+    var mode = root.getAttribute("data-mode") || state.mode;
+    if (mode === "wordle") runWordle(root);
+    else if (mode === "checker") runChecker(root);
+    else if (mode === "crossword") runCrossword(root);
+    else runLetters(root);
+  }
+
   function wireTool(root) {
     var mode = root.getAttribute("data-mode") || "unscramble";
     var lettersEl = $("[data-letters]", root);
     var debounce;
     function schedule() {
       clearTimeout(debounce);
-      debounce = setTimeout(function () {
-        if (mode === "wordle") runWordle(root); else runLetters(root);
-      }, 50);
+      debounce = setTimeout(function () { runTool(root); }, 50);
     }
     buildBoardRow(root, schedule);
     var boardToggle = $("[data-board-toggle]", root);
@@ -775,7 +955,10 @@
       lettersEl.addEventListener("input", schedule);
       lettersEl.addEventListener("focus", function () { ensureDict(function () {}); }, { once: true });
     }
-    $$("input", root).forEach(function (el) { if (el !== lettersEl) el.addEventListener("input", schedule); });
+    $$("input", root).forEach(function (el) {
+      if (el !== lettersEl) el.addEventListener("input", schedule);
+      el.addEventListener("focus", function () { ensureDict(function () {}); }, { once: true });
+    });
     /* Selects (Length above all) fire no 'input' listener of their own here —
        bind 'change' so changing ONLY a dropdown re-runs the search at once. */
     $$("select", root).forEach(function (el) { el.addEventListener("change", schedule); });
@@ -816,7 +999,16 @@
       var bwrap = $("[data-board-wrap]", root);
       if (bwrap) bwrap.hidden = false;
     }
-    if ((lettersEl && lettersEl.value) || q.pos || q.include || q.exclude || q.starts || q.ends || q.contains || q.pattern || q.tw) schedule();
+    var defaultGame = root.getAttribute("data-default-game");
+    if (defaultGame && !q.game) {
+      state.game = defaultGame;
+      $$("[data-game]").forEach(function (sel) { sel.value = defaultGame; });
+    }
+    var checkInput = $("[data-check-input]", root);
+    if (checkInput && q.letters) checkInput.value = q.letters;
+    var patInput = $("[data-pattern-input]", root);
+    if (patInput && q.pattern) patInput.value = q.pattern;
+    if ((lettersEl && lettersEl.value) || (checkInput && checkInput.value) || (patInput && patInput.value) || q.pos || q.include || q.exclude || q.starts || q.ends || q.contains || q.pattern || q.tw) schedule();
     var form = $("form", root);
     if (form) form.addEventListener("submit", function (e) { e.preventDefault(); schedule(); });
   }
@@ -854,13 +1046,13 @@
     $$("[data-game]").forEach(function (sel) {
       sel.addEventListener("change", function () {
         state.game = sel.value;
+        $$("[data-game]").forEach(function (s2) { s2.value = sel.value; });
         $$("[data-tool]").forEach(function (root) {
           /* Only the visible tool re-runs: a hidden homepage panel re-running
              would also rewrite the shared URL from its own (empty) state. */
           var panel = root.closest ? root.closest("[data-panel]") : null;
           if (panel && panel.hidden) return;
-          var mode = root.getAttribute("data-mode") || state.mode;
-          if (mode === "wordle") runWordle(root); else runLetters(root);
+          runTool(root);
         });
       });
     });

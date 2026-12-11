@@ -261,3 +261,11 @@ button.chip.copied .chip-score{background:#fff;color:var(--accent)}
   .wordle-boxes input{width:46px;height:52px;font-size:1.35rem}
   .tool{padding:16px}
 }
+
+.check-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-m);padding:18px 20px;margin:14px 0;animation:ws-rise .35s ease both}
+.check-card.is-word{border-color:var(--brand)}
+.check-card.not-word{border-color:#c9a227;background:#fffdf3}
+.check-card h3{margin:0 0 6px;color:var(--brand-ink)}
+.check-card h4{margin:14px 0 4px;color:var(--brand-ink)}
+.check-meta{color:var(--ink-soft);margin:4px 0}
+@media (prefers-reduced-motion:reduce){.check-card{animation:none}}

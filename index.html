@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#33691E">
 <title>Word Solver — Word Unscrambler, Anagram Solver, Wordle Helper</title>
 <meta name="description" content="Free word solver with a 181,319-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser.">
-<link rel="canonical" href="https://word-solver-94j.pages.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://word-solver-94j.pages.dev/">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <meta property="og:type" content="website">
@@ -14,9 +15,15 @@
 <meta property="og:description" content="Free word solver with a 181,319-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser.">
 <meta property="og:url" content="https://word-solver-94j.pages.dev/">
 <meta property="og:image" content="https://word-solver-94j.pages.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Word Solver — every word your letters can make">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Word Solver — Word Unscrambler, Anagram Solver, Wordle Helper">
 <meta name="twitter:description" content="Free word solver with a 181,319-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser.">
+<meta name="twitter:image" content="https://word-solver-94j.pages.dev/assets/og.png">
+<meta name="twitter:image:alt" content="Word Solver — every word your letters can make">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
@@ -27,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"https://word-solver-94j.pages.dev/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Word Solver","url":"https://word-solver-94j.pages.dev/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://word-solver-94j.pages.dev/unscrambler/?letters={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words can Word Solver find?", "acceptedAnswer": {"@type": "Answer", "text": "The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text \u2014 we trimmed the never-used tail instead of padding the count."}}, {"@type": "Question", "name": "Is QI a valid word?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand \u2014 older dictionaries miss them."}}, {"@type": "Question", "name": "What does the ? mean when I type my letters?", "acceptedAnswer": {"@type": "Answer", "text": "A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 \u2014 the score shown already accounts for that."}}, {"@type": "Question", "name": "Is this the official Scrabble dictionary?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word."}}, {"@type": "Question", "name": "Does Word Solver work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first time you search, the dictionary loads into your browser (about 1.7 MB of text, compressed on the way). After that, every search runs on your device \u2014 no connection needed, and your letters are never sent anywhere."}}, {"@type": "Question", "name": "Is it free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Completely free, no account, no sign-up. Type your letters and the words appear as you type."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Solver", "url": "https://word-solver-94j.pages.dev/", "applicationCategory": "GameApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
@@ -49,7 +56,7 @@
   <div class="tiles" aria-hidden="true"><span class="tile-lg">S<sub>1</sub></span><span class="tile-lg">O<sub>1</sub></span><span class="tile-lg">L<sub>1</sub></span><span class="tile-lg">V<sub>4</sub></span><span class="tile-lg">E<sub>1</sub></span><span class="tile-lg">R<sub>1</sub></span></div>
 </section>
 <div class="tool-shell" id="solve">
-<div data-tools><div class="tabs" role="tablist"><button type="button" class="tab active" data-tab="unscramble">Unscrambler</button><button type="button" class="tab" data-tab="anagram">Anagram Solver</button><button type="button" class="tab" data-tab="wordle">Wordle Helper</button><button type="button" class="tab" data-tab="scrabble">Scrabble Finder</button></div><div data-panel="unscramble"><div class="tool" data-tool data-mode="unscramble">
+<div data-tools><div class="tabs" role="tablist"><button type="button" class="tab active" data-tab="unscramble">Unscrambler</button><button type="button" class="tab" data-tab="anagram">Anagram Solver</button><button type="button" class="tab" data-tab="wordle">Wordle Helper</button><button type="button" class="tab" data-tab="scrabble">Scrabble Finder</button></div><div data-panel="unscramble"><div class="tool" data-tool data-mode="unscramble" data-default-game="scrabble">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Your letters
       <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. tcaer? (use ? for a blank tile)">
@@ -77,7 +84,7 @@
     <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
-</div></div><div data-panel="anagram" hidden><div class="tool" data-tool data-mode="anagram">
+</div></div><div data-panel="anagram" hidden><div class="tool" data-tool data-mode="anagram" data-default-game="scrabble">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Letters to rearrange
       <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. listen">
@@ -128,7 +135,7 @@
     <p class="speed-line" data-speed role="status"></p>
     <div data-results class="results"></div>
   </form>
-</div></div><div data-panel="scrabble" hidden><div class="tool" data-tool data-mode="scrabble">
+</div></div><div data-panel="scrabble" hidden><div class="tool" data-tool data-mode="scrabble" data-default-game="scrabble">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Your rack
       <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. aeimrst?">
@@ -179,6 +186,9 @@
   <h2>A daily puzzle, and lists that remember your words.</h2>
   <div class="cards">
     <a class="card" href="/daily-challenge/"><span class="card-title">Daily Challenge</span><span class="card-ex">One seeded puzzle a day from the real 181,319-word dictionary — the same 7 letters for everyone. Find every word hiding in them and keep your streak alive.</span><span class="card-go">Play today's puzzle →</span></a>
+    <a class="card" href="/word-checker/"><span class="card-title">Word Checker</span><span class="card-ex">Is QI a word? Check up to 20 words at once — verdict, both games' scores, anagrams and hooks.</span><span class="card-go">Check a word →</span></a>
+    <a class="card" href="/crossword-solver/"><span class="card-title">Crossword Solver</span><span class="card-ex">Know some letters, not the word? Type the pattern — .a..e — and see every word that fits the grid.</span><span class="card-go">Fit the pattern →</span></a>
+    <a class="card" href="/words-with-friends-helper/"><span class="card-title">Words With Friends Helper</span><span class="card-ex">Your tray scored with Words With Friends tile values from the first letter — blanks, hooks and filters included.</span><span class="card-go">Play your tray →</span></a>
     <a class="card" href="/my-lists/"><span class="card-title">My Lists</span><span class="card-ex">Tap the + on any word in the results above to save it to a named list — your Q-words, your bingos, your study set. Lists live in your browser, free, no account, and export as plain text.</span><span class="card-go">Open My Lists →</span></a>
   </div>
 </section>
@@ -203,6 +213,8 @@
     <a class="card" href="/words-starting-with/"><span class="card-title">Words Starting With…</span><span class="card-ex">Every starting letter A–Z, with counts and the highest scorers.</span><span class="card-go">Pick a letter →</span></a>
     <a class="card" href="/words-ending-with/"><span class="card-title">Words Ending With…</span><span class="card-ex">Hooks and endings for every letter A–Z — the back-door plays.</span><span class="card-go">Pick a letter →</span></a>
     <a class="card" href="/scrabble-letter-scores/"><span class="card-title">Letter Scores</span><span class="card-ex">Full Scrabble and Words With Friends tile values, plus the highest-scoring short words.</span><span class="card-go">See the scores →</span></a>
+    <a class="card" href="/q-words-without-u/"><span class="card-title">Q Words Without U</span><span class="card-ex">The complete list from the dictionary — QI, QAT, QOPH and every longer escape from a Q with no U.</span><span class="card-go">Save the Q →</span></a>
+    <a class="card" href="/how-to-unscramble-words/"><span class="card-title">How to Unscramble Words</span><span class="card-ex">The method behind the tool: endings first, vowel clusters, blank tiles and worked examples with real counts.</span><span class="card-go">Learn the method →</span></a>
     <a class="card" href="/wordle-helper/"><span class="card-title">Wordle Helper</span><span class="card-ex">Stuck on today's Wordle? Enter the greens, yellows and greys and see every candidate left.</span><span class="card-go">Solve it →</span></a>
   </div>
 </section>
@@ -232,7 +244,7 @@
 
 <footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 10 December 2026.</p>
+  <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
   </div>
