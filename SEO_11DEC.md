@@ -99,9 +99,9 @@ UI wiring follows the existing tested tool pattern — owner-eye check owed.
 
 ## 4. IndexNow
 
-All 79 sitemap URLs submitted after deploy (key
-`053a125ad3d3fe4853c3c191e4d9b3ab`, key file at repo root). Result recorded
-in the commit message / run report.
+All 79 sitemap URLs submitted after deploy — **HTTP 200** from
+api.indexnow.org (key `053a125ad3d3fe4853c3c191e4d9b3ab`, key file verified
+live at repo root). First attempt dropped the connection; curl retry succeeded.
 
 ## Deferrals (parked, not blockers)
 - GSC + Bing properties and GA4 still need the owner's signed-in Chrome
