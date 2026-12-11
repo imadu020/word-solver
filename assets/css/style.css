@@ -269,3 +269,9 @@ button.chip.copied .chip-score{background:#fff;color:var(--accent)}
 .check-card h4{margin:14px 0 4px;color:var(--brand-ink)}
 .check-meta{color:var(--ink-soft);margin:4px 0}
 @media (prefers-reduced-motion:reduce){.check-card{animation:none}}
+
+.h3-size{font-size:1.2rem;font-weight:700;margin:1.2em 0 .4em;letter-spacing:normal}
+
+/* Accessibility: skip link, visually hidden until keyboard focus */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#111;color:#fff;padding:12px 18px;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus-visible{left:0;outline:3px solid currentColor;outline-offset:-3px}

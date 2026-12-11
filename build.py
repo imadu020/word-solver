@@ -90,13 +90,14 @@ def head(title, desc, path, ld_extra="", noindex=False):
 {ld_extra}
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Word<span>Solver</span></a>
     <nav>{''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)}</nav>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
@@ -430,14 +431,14 @@ def tools_block(default="unscramble"):
     return f'<div data-tools><div class="tabs" role="tablist">{tabs}</div>{panels}</div>'
 
 
-def score_table_html(table, name):
+def score_table_html(table, name, level=3):
     by_val = defaultdict(list)
     for ch, v in table.items():
         by_val[v].append(ch.upper())
     rows = ""
     for v in sorted(by_val, reverse=True):
         rows += f'<tr><th>{v} point{"s" if v != 1 else ""}</th><td>{" ".join(by_val[v])}</td></tr>'
-    return f'<h3>{name}</h3><table class="data score-table"><tbody>{rows}</tbody></table>'
+    return f'<h{level} class="h3-size">{name}</h{level}>' if level != 3 else f'<h3>{name}</h3>'<table class="data score-table"><tbody>{rows}</tbody></table>'
 
 
 def tiles(word, table=SCRABBLE):
@@ -464,7 +465,7 @@ def wordflow(words):
         by_first[w[0]].append(w)
     out = ""
     for ch in sorted(by_first):
-        out += f'<h3 class="flow-head">{ch.upper()}</h3><p class="wordflow">{" · ".join(by_first[ch])}</p>'
+        out += f'<h2 class="flow-head h3-size">{ch.upper()}</h3><p class="wordflow">{" · ".join(by_first[ch])}</p>'
     return out
 
 
@@ -939,8 +940,8 @@ PAGES["scrabble-letter-scores/index.html"] = page(
   Friends, and a Y is 4 against 3. Both full tables are here, with the short words that cash them in.</p>
 </section>
 <section>
-  {score_table_html(SCRABBLE, "Scrabble letter values")}
-  {score_table_html(WWF, "Words With Friends letter values")}
+  {score_table_html(SCRABBLE, "Scrabble letter values", level=2)}
+  {score_table_html(WWF, "Words With Friends letter values", level=2)}
   <p class="small">Blank tiles score 0 in both games. Tile values checked {CHECKED}.</p>
 </section>
 <section>
