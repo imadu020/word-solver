@@ -1,5 +1,7 @@
 # Word Solver
 
+
+**Live site: [https://word-solver-94j.pages.dev/](https://word-solver-94j.pages.dev/)** — Word Solver — free word unscrambler, anagram solver, Wordle helper and Scrabble/Words With Friends finder, all in your browser.
 Free word-game hub: **unscrambler, anagram solver, Wordle helper and
 Scrabble / Words With Friends word finder** on one fast page, plus deep
 word-list pages (2-letter words, words by length, words starting/ending
