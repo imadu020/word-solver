@@ -66,7 +66,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,14 +74,12 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="twitter:image:alt" content="Word Solver — every word your letters can make">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -438,7 +436,7 @@ def score_table_html(table, name, level=3):
     rows = ""
     for v in sorted(by_val, reverse=True):
         rows += f'<tr><th>{v} point{"s" if v != 1 else ""}</th><td>{" ".join(by_val[v])}</td></tr>'
-    return f'<h{level} class="h3-size">{name}</h{level}>' if level != 3 else f'<h3>{name}</h3>'<table class="data score-table"><tbody>{rows}</tbody></table>'
+    return (f'<h{level} class="h3-size">{name}</h{level}>' if level != 3 else f'<h3>{name}</h3>') + f'<table class="data score-table"><tbody>{rows}</tbody></table>'
 
 
 def tiles(word, table=SCRABBLE):
@@ -530,6 +528,7 @@ PAGES["index.html"] = page(
     <a class="card" href="/scrabble-letter-scores/"><span class="card-title">Letter Scores</span><span class="card-ex">Full Scrabble and Words With Friends tile values, plus the highest-scoring short words.</span><span class="card-go">See the scores →</span></a>
     <a class="card" href="/q-words-without-u/"><span class="card-title">Q Words Without U</span><span class="card-ex">The complete list from the dictionary — QI, QAT, QOPH and every longer escape from a Q with no U.</span><span class="card-go">Save the Q →</span></a>
     <a class="card" href="/how-to-unscramble-words/"><span class="card-title">How to Unscramble Words</span><span class="card-ex">The method behind the tool: endings first, vowel clusters, blank tiles and worked examples with real counts.</span><span class="card-go">Learn the method →</span></a>
+    <a class="card" href="/best-wordle-starting-words/"><span class="card-title">Best Wordle Starting Words</span><span class="card-ex">RAISE, TARES or SLATE? Famous openers tested against our full five-letter list — average candidates left, honestly labelled.</span><span class="card-go">Pick your opener →</span></a>
     <a class="card" href="/wordle-helper/"><span class="card-title">Wordle Helper</span><span class="card-ex">Stuck on today's Wordle? Enter the greens, yellows and greys and see every candidate left.</span><span class="card-go">Solve it →</span></a>
   </div>
 </section>
@@ -544,6 +543,7 @@ PAGES["index.html"] = page(
   <p>Type your rack and see every play it holds — longest first, honestly scored, found as you type.</p>
   {tiles_sm("bingo")}
   <p style="margin-top:var(--s4)"><a class="btn on-deep" href="/unscrambler/">Open the unscrambler</a></p>
+  <p><a href="/is-qi-a-valid-scrabble-word/">Is QI a valid Scrabble word? Yes — ZA, JO and XI too, with meanings and points.</a></p>
   <p class="fine">Word Solver's dictionary is built from public-domain word lists. It is not the official Scrabble dictionary — tournament rulings always follow the official list of the game you are playing.</p>
 </section>""", faq_ld(FAQS) + app_ld("Word Solver", "/"))
 
@@ -621,8 +621,110 @@ PAGES["wordle-helper/index.html"] = page(
     <div class="step"><strong>3 · Greys in "not in the word"</strong>Every letter Wordle greyed out. If a letter is both green/yellow and grey (it happens with double letters), the green/yellow wins here — just like the game.</div>
     <div class="step"><strong>4 · Pick your next guess</strong>From the remaining candidates, prefer one that tests the most new letters.</div>
   </div>
+  <p>Choosing an opener first? See <a href="/best-wordle-starting-words/">best Wordle starting words</a> — famous first guesses tested against this site's five-letter list.</p>
   <p class="small">Wordle is a trademark of The New York Times. This helper is an independent tool and is not affiliated with the NYT.</p>
 </section>""", app_ld("Wordle Helper", "/wordle-helper/"))
+
+
+# ------------------------------------------------- best Wordle starting words
+from collections import Counter as _Counter
+_five = BY_LEN[5]
+def _pattern(g, a):
+    res = ["0"] * 5; rest = _Counter()
+    for i, (x, y) in enumerate(zip(g, a)):
+        if x == y: res[i] = "2"
+        else: rest[y] += 1
+    for i, x in enumerate(g):
+        if res[i] == "0" and rest[x] > 0:
+            res[i] = "1"; rest[x] -= 1
+    return "".join(res)
+_openers = []
+for _g in "tares rates tales raise arise stare slate later irate alert crane trace adieu audio".split():
+    _c = _Counter(_pattern(_g, _a) for _a in _five)
+    _avg = sum(v * v for v in _c.values()) / len(_five)
+    _openers.append((_g, _avg, len(_c), _c["00000"]))
+_openers.sort(key=lambda r: r[1])
+_op_rows = "".join(
+    f"<tr><td><strong>{g.upper()}</strong></td><td>{avg:.0f}</td><td>{pat}</td><td>{grey:,}</td>"
+    f"<td>{''.join(sorted(set(g) & set('aeiou'))).upper()}</td></tr>"
+    for g, avg, pat, grey in _openers)
+_freq = _Counter("".join(_five)).most_common()
+_freq_rows = "".join(f"<tr><td>{ch.upper()}</td><td>{n:,}</td><td>{100*n/(5*len(_five)):.1f}%</td></tr>" for ch, n in _freq[:10])
+_best = _openers[0][0].upper(); _raise = [r for r in _openers if r[0] == "raise"][0]
+_start_faqs = [
+    ("What is the best Wordle starting word?",
+     f"Against this site's {len(_five):,}-word five-letter list, {_best} leaves the fewest candidates on average "
+     f"({_openers[0][1]:.0f}), with RAISE close behind ({_raise[1]:.0f}). Other sites testing only common answers "
+     "often rank RAISE first — the winner depends on the word list, so pick one strong opener and stick with it."),
+    ("Is ADIEU or AUDIO a good starting word?",
+     "They test four vowels but few common consonants, so in our test they leave far more candidates on average "
+     "than RAISE or TARES. Use them only if vowel-hunting is your style, then follow with a consonant-heavy guess."),
+    ("Should I use the same starting word every day?",
+     "Yes — a fixed opener turns guess two into a known routine. Change only when you want variety; "
+     "the maths above shows any of the top openers is close enough that familiarity beats novelty."),
+    ("Does this page know today's Wordle answer?",
+     "No. It only tests opening guesses against a dictionary. For a game in progress, enter your greens, "
+     "yellows and greys in the Wordle Helper and it lists every candidate that still fits."),
+]
+_op_options = "".join(f'<option value="{g}">{g.upper()}</option>' for g, *_ in _openers)
+_op_data = ",".join(f'"{g}":[{avg:.0f},{pat},{grey}]' for g, avg, pat, grey in _openers)
+PAGES["best-wordle-starting-words/index.html"] = page(
+    "Best Wordle Starting Words — RAISE, TARES & SLATE Tested",
+    f"Best Wordle starting words tested against {len(_five):,} five-letter words: average candidates left for RAISE, TARES, SLATE, CRANE, ADIEU and more, with an opener picker.",
+    "/best-wordle-starting-words/", f"""
+<section class="hero">
+  <p class="kicker">Wordle Guide</p>
+  <h1>Best Wordle starting words, tested</h1>
+  <p class="lede">Answer in 10 seconds: <strong>{_best}</strong> leaves the fewest candidates on average
+  ({_openers[0][1]:.0f} of {len(_five):,}) in our test, and <strong>RAISE</strong> ({_raise[1]:.0f}) is the
+  familiar favourite close behind. Every famous opener below was played against every five-letter word in
+  this site's dictionary — same method, same list, no borrowed numbers.</p>
+</section>
+<section>
+  <h2>Pick your opener</h2>
+  <p><label>Starting word <select id="opener">{_op_options}</select></label>
+  <button class="btn" id="copy-opener" type="button">Copy opener</button></p>
+  <p id="opener-out" aria-live="polite"></p>
+  <p class="small">Free · No sign-up · Runs on your device — your pick is saved on this device only.</p>
+</section>
+<section>
+  <h2>The test: famous openers vs {len(_five):,} five-letter words</h2>
+  <table><thead><tr><th>Opener</th><th>Avg. candidates left</th><th>Colour patterns</th><th>All-grey leaves</th><th>Vowels tested</th></tr></thead>
+  <tbody>{_op_rows}</tbody></table>
+  <p>How to read it: for each opener we simulated the green/yellow/grey pattern against every five-letter
+  word here and averaged how many candidates would remain. Lower is better. Our list is bigger and rarer
+  than the official answer list (it includes plurals and obscure words), so averages run higher than
+  sites testing only common answers — compare openers within this table, not across sites. That is also
+  why TARES edges out RAISE here while RAISE wins on common-answer lists: both are strong, and we show
+  our working instead of copying a ranking.</p>
+  <h2>Why these letters win</h2>
+  <table><thead><tr><th>Letter</th><th>Appearances in five-letter words</th><th>Share</th></tr></thead>
+  <tbody>{_freq_rows}</tbody></table>
+  <p>E, A and S dominate five-letter words in this dictionary, which is why every top opener packs them
+  with R, T or L and wastes no slot on a repeated letter.</p>
+  <h2>After the opener</h2>
+  <div class="steps">
+    <div class="step"><strong>Greens stay put</strong>Lock green letters into their boxes in the <a href="/wordle-helper/">Wordle Helper</a>.</div>
+    <div class="step"><strong>Yellows move</strong>Add yellows as must-contain letters; never replay a yellow in the same spot.</div>
+    <div class="step"><strong>Greys go</strong>List grey letters as excluded — unless the same letter also showed green or yellow (double letters).</div>
+    <div class="step"><strong>Beware rhyming traps</strong>Endings like -IGHT or -ATCH hide many answers; spend a guess testing several first letters at once.</div>
+  </div>
+  <p>More five-letter material: <a href="/words-with-5-letters/">all five-letter words</a> ·
+  <a href="/words-starting-with/">words starting with each letter</a> ·
+  <a href="/word-checker/">check a word</a> ·
+  <a href="/is-qi-a-valid-scrabble-word/">is QI a valid Scrabble word?</a></p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_start_faqs)}</section>
+<script>
+var DATA={{{_op_data}}};
+var sel=document.getElementById('opener'),out=document.getElementById('opener-out');
+function show(){{var d=DATA[sel.value];out.textContent=sel.value.toUpperCase()+' leaves about '+d[0]+' candidates on average, can produce '+d[1]+' colour patterns, and even an all-grey result narrows the list to '+d[2].toLocaleString()+'.';try{{localStorage.setItem('ws-opener',sel.value)}}catch(e){{}}}}
+try{{var s=localStorage.getItem('ws-opener');if(s&&DATA[s])sel.value=s}}catch(e){{}}
+sel.addEventListener('change',show);show();
+document.getElementById('copy-opener').addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(sel.value.toUpperCase())}});
+</script>""",
+    faq_ld(_start_faqs))
+
 
 PAGES["scrabble-word-finder/index.html"] = page(
     "Scrabble Word Finder — Best Words From Your Rack | Word Solver",
@@ -1241,6 +1343,8 @@ def build():
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
+    if os.path.exists(os.path.join(ROOT, "is-qi-a-valid-scrabble-word", "index.html")):
+        urls.append(BASE + "/is-qi-a-valid-scrabble-word/")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{u}</loc></url>" for u in sorted(urls)]
     sm.append("</urlset>")
