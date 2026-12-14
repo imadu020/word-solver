@@ -470,13 +470,24 @@ def wordflow(words):
 PAGES = {}
 
 # ------------------------------------------------------------ homepage
+_home_faqs = FAQS + [
+    ("What is a word solver?",
+     "A word solver takes the letters you have and finds every dictionary word they can make. "
+     "This one also scores each word for Scrabble and Words With Friends, filters by board "
+     "letters, and runs entirely in your browser — no sign-up and no server search."),
+    ("Word unscrambler or Scrabble word finder — which should I use?",
+     "Use the word unscrambler to see every word hiding in any set of letters. Use the Scrabble "
+     "word finder when you are playing Scrabble: it is preset to Scrabble tile values, handles "
+     "blank tiles, and its Board mode ranks plays by the true score including premium squares "
+     "and the 50-point bingo."),
+]
 PAGES["index.html"] = page(
-    "Word Solver — Word Unscrambler, Anagram Solver, Wordle Helper",
-    f"Free word solver with a {COUNT_FMT}-word dictionary: unscramble letters, solve anagrams, get Wordle help and find Scrabble words — instantly, in your browser.",
+    "Word Solver — Free Word Unscrambler & Scrabble Word Finder",
+    f"Free word solver and word unscrambler with a {COUNT_FMT}-word dictionary: unscramble letters, find Scrabble words with true scores, solve anagrams and Wordle — instantly, no sign-up.",
     "/", f"""
 <section class="hero hero-band">
   <p class="eyebrow on-deep">Free · No sign-up · Works offline</p>
-  <h1>Every <span>word</span> your letters can make.</h1>
+  <h1>Word Solver: every <span>word</span> your letters can make.</h1>
   <p class="lede">One fast page, four tools, {COUNT_FMT} words. Type your rack and the answers appear
   instantly — longest first, with Scrabble and Words With Friends scores on every word. No page
   reloads, no waiting, no account.</p>
@@ -492,6 +503,18 @@ PAGES["index.html"] = page(
     <div class="stat"><span class="num">4</span><span class="lbl">tools on one page — unscrambler, anagrams, Wordle, Scrabble</span></div>
     <div class="stat"><span class="num">{len(BY_LEN[2])}</span><span class="lbl">two-letter words, listed in full with scores</span></div>
     <div class="stat"><span class="num">0</span><span class="lbl">letters sent to a server — every search runs on your device, offline after the first load</span></div>
+  </div>
+</section>
+<section class="sec">
+  <p class="eyebrow">Pick your tool</p>
+  <h2>Which word solver do you need?</h2>
+  <div class="cards">
+    <a class="card" href="/unscrambler/"><span class="card-title">Word Unscrambler</span><span class="card-ex">Have a jumble of letters? Unscramble them into every word they can make, longest first, with scores and blank-tile support.</span><span class="card-go">Unscramble letters →</span></a>
+    <a class="card" href="/scrabble-word-finder/"><span class="card-title">Scrabble Word Finder</span><span class="card-ex">Playing Scrabble? Enter your rack and get every playable word with true Scrabble scores — Board mode adds premium squares and the 50-point bingo.</span><span class="card-go">Find Scrabble words →</span></a>
+    <a class="card" href="/anagram-solver/"><span class="card-title">Anagram Solver</span><span class="card-ex">Need a word that uses every letter exactly once? Find exact anagrams — and two-word splits — from the same dictionary.</span><span class="card-go">Solve anagrams →</span></a>
+    <a class="card" href="/wordle-helper/"><span class="card-title">Wordle Helper</span><span class="card-ex">Enter your green, yellow and grey letters and see every five-letter candidate that still fits.</span><span class="card-go">Narrow Wordle down →</span></a>
+    <a class="card" href="/crossword-solver/"><span class="card-title">Crossword Solver</span><span class="card-ex">Know where some letters sit but not the word? Fit a pattern like .a..e to every matching word.</span><span class="card-go">Fit the pattern →</span></a>
+    <a class="card" href="/word-checker/"><span class="card-title">Word Checker</span><span class="card-ex">Is it a valid word? Check up to 20 words at once for verdicts, scores, anagrams and hooks.</span><span class="card-go">Check a word →</span></a>
   </div>
 </section>
 <section class="sec">
@@ -535,7 +558,7 @@ PAGES["index.html"] = page(
 <section class="sec band-tint">
   <p class="eyebrow">Honest answers</p>
   <h2>Questions, answered honestly.</h2>
-  {faq_html(FAQS)}
+  {faq_html(_home_faqs)}
 </section>
 <section class="sec band-deep">
   <p class="eyebrow on-deep">Word Solver</p>
@@ -545,16 +568,26 @@ PAGES["index.html"] = page(
   <p style="margin-top:var(--s4)"><a class="btn on-deep" href="/unscrambler/">Open the unscrambler</a></p>
   <p><a href="/is-qi-a-valid-scrabble-word/">Is QI a valid Scrabble word? Yes — ZA, JO and XI too, with meanings and points.</a></p>
   <p class="fine">Word Solver's dictionary is built from public-domain word lists. It is not the official Scrabble dictionary — tournament rulings always follow the official list of the game you are playing.</p>
-</section>""", faq_ld(FAQS) + app_ld("Word Solver", "/"))
+</section>""", faq_ld(_home_faqs) + app_ld("Word Solver", "/"))
 
 # ------------------------------------------------------------ tool pages
+_unscramble_faqs = FAQS[:4] + [
+    ("How do I unscramble letters with a blank tile?",
+     "Type ? for each blank you hold, mixed in with your letters — for example tcaer? . The word "
+     "unscrambler finds every word the blank can complete, and the letter it stands for scores 0, "
+     "so the score shown is the score you would actually get."),
+    ("Can a word unscrambler find shorter words too?",
+     "Yes — that is the difference from an anagram solver. From the letters tcaer it finds the "
+     "five-letter words (cater, crate, react, trace) and every shorter word inside them, grouped "
+     "longest first. Use the Length filter when you only want one size."),
+]
 PAGES["unscrambler/index.html"] = page(
-    "Word Unscrambler — Unscramble Letters Instantly | Word Solver",
-    "Unscramble any letters instantly: type them (use ? for blank tiles) and get every word, grouped by length with Scrabble & Words With Friends scores.",
+    "Word Unscrambler — Unscramble Letters Instantly, Free",
+    "Free word unscrambler: type any letters (use ? for blank tiles) and unscramble them into every word, grouped by length with Scrabble & Words With Friends scores.",
     "/unscrambler/", f"""
 <section class="hero">
   <p class="kicker">Word Unscrambler</p>
-  <h1>Unscramble your letters</h1>
+  <h1>Word Unscrambler</h1>
   <p class="lede">Type the letters in any order — results appear as you type, grouped longest first.
   Use <strong>?</strong> for blank tiles; letters a blank covers score 0, exactly as they should.</p>
 </section>
@@ -569,14 +602,25 @@ PAGES["unscrambler/index.html"] = page(
     <div class="step"><strong>Keep the short words</strong>The 2- and 3-letter words at the bottom of your results are the ones that win tight games. The full <a href="/2-letter-words/">2-letter list</a> is worth memorising.</div>
   </div>
 </section>
+<section>
+  <h2>How to unscramble letters, step by step</h2>
+  <div class="steps">
+    <div class="step"><strong>1 · Type every letter</strong>Order does not matter. Add <strong>?</strong> for each blank tile you hold.</div>
+    <div class="step"><strong>2 · Read longest first</strong>Results are grouped by length. For example, <strong>tcaer</strong> unscrambles to cater, crate, react and trace — plus every shorter word inside those letters.</div>
+    <div class="step"><strong>3 · Aim at the board</strong>Starts with, Ends with, Contains and Pattern filters narrow the list to words that hook onto letters already played.</div>
+    <div class="step"><strong>4 · Pick by score, not just length</strong>Every word shows its Scrabble or Words With Friends score. Playing Scrabble specifically? The <a href="/scrabble-word-finder/">Scrabble word finder</a> adds Board mode with premium squares.</div>
+  </div>
+  <p>Want the method without the tool? <a href="/how-to-unscramble-words/">How to unscramble words</a>
+  teaches endings, vowel clusters and blank-tile strategy with worked examples.</p>
+</section>
 <section><h2>Not a rack — a pattern or a single word?</h2>
   <p>If you know where some letters sit but not which tiles you hold, the
   <a href="/crossword-solver/">crossword solver</a> fits words to a pattern like .a..e.
   If you only need a verdict on one word, the <a href="/word-checker/">word checker</a> answers
   with scores, anagrams and hooks. And the <a href="/how-to-unscramble-words/">unscrambling guide</a>
   teaches the method the tool automates.</p></section>
-<section><h2>Common questions</h2>{faq_html(FAQS[:4])}</section>""",
-    faq_ld(FAQS[:4]) + app_ld("Word Unscrambler", "/unscrambler/"))
+<section><h2>Common questions</h2>{faq_html(_unscramble_faqs)}</section>""",
+    faq_ld(_unscramble_faqs) + app_ld("Word Unscrambler", "/unscrambler/"))
 
 PAGES["anagram-solver/index.html"] = page(
     "Anagram Solver — Find Every Anagram Instantly | Word Solver",
@@ -726,18 +770,40 @@ document.getElementById('copy-opener').addEventListener('click',function(){{if(n
     faq_ld(_start_faqs))
 
 
+_scrabble_faqs = [
+    ("How does the Scrabble word finder work?",
+     "Type the seven tiles on your rack — use ? for a blank — and the finder lists every word "
+     "those tiles can make with its true Scrabble score, longest and highest-scoring plays first. "
+     "Add board letters with the Starts with, Ends with or Contains filters to find hooks, or "
+     "switch on Board mode to rank plays by premium squares."),
+    ("What is a bingo in Scrabble?",
+     "Playing all seven tiles from your rack in one turn. It earns a 50-point bonus on top of the "
+     "word score, which is why the finder flags seven-letter plays and Board mode adds the bonus "
+     "into the true board score."),
+] + [FAQS[1], FAQS[2], FAQS[3]]
 PAGES["scrabble-word-finder/index.html"] = page(
-    "Scrabble Word Finder — Best Words From Your Rack | Word Solver",
-    "Scrabble word finder: enter your rack (use ? for blanks) and get every playable word with true Scrabble scores — blank-covered letters score 0.",
+    "Scrabble Word Finder — Best Words From Your Rack, Free",
+    "Free Scrabble word finder: enter your rack (use ? for blanks) and get every playable word with true Scrabble scores, hooks and 50-point bingos — blank-covered letters score 0.",
     "/scrabble-word-finder/", f"""
 <section class="hero">
   <p class="kicker">Scrabble Word Finder</p>
-  <h1>Your rack, fully played</h1>
+  <h1>Scrabble Word Finder</h1>
   <p class="lede">Every word your rack can make, with honest scores. Add board letters in the
   filters to find the hooks that turn a good rack into a bingo.</p>
 </section>
 {PANELS["scrabble"]}
 <div class="ad-slot" data-slot="results-after"></div>
+<section>
+  <h2>How to use this Scrabble word finder</h2>
+  <div class="steps">
+    <div class="step"><strong>1 · Enter your rack</strong>Type your tiles in any order; use <strong>?</strong> for a blank. Every playable word appears as you type, with its Scrabble score.</div>
+    <div class="step"><strong>2 · Hook onto the board</strong>Put a board letter in Starts with or Ends with to extend a word already played — its letters score again.</div>
+    <div class="step"><strong>3 · Turn on Board mode</strong>Mark the double/triple letter and word squares your play crosses and results re-rank by true board score, including the 50-point bingo for using all seven tiles.</div>
+    <div class="step"><strong>4 · Check the short plays</strong>All {len(BY_LEN[2])} <a href="/2-letter-words/">2-letter Scrabble words</a> and the full <a href="/scrabble-letter-scores/">letter scores</a> are one tap away when the board is tight.</div>
+  </div>
+  <p>Not playing Scrabble? The <a href="/unscrambler/">word unscrambler</a> lists every word in any
+  letters, and the <a href="/word-checker/">word checker</a> gives a verdict on a single word.</p>
+</section>
 <section>
   <h2>Three habits this finder rewards</h2>
   <div class="steps">
@@ -753,8 +819,8 @@ PAGES["scrabble-word-finder/index.html"] = page(
   is the page to bookmark before your next rack with no U in it.</p>
   <p class="small">Scrabble is a trademark of Hasbro (US/Canada) and Mattel (elsewhere); Words With Friends is a trademark of Zynga. This is an independent helper, not affiliated with any of them.</p>
 </section>
-<section><h2>Common questions</h2>{faq_html([FAQS[1], FAQS[2], FAQS[3]])}</section>""",
-    faq_ld([FAQS[1], FAQS[2], FAQS[3]]) + app_ld("Scrabble Word Finder", "/scrabble-word-finder/"))
+<section><h2>Common questions</h2>{faq_html(_scrabble_faqs)}</section>""",
+    faq_ld(_scrabble_faqs) + app_ld("Scrabble Word Finder", "/scrabble-word-finder/"))
 
 
 # ------------------------------------------------------------ query-driven pages (11 Dec)
