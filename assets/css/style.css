@@ -275,3 +275,50 @@ button.chip.copied .chip-score{background:#fff;color:var(--accent)}
 /* Accessibility: skip link, visually hidden until keyboard focus */
 .skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#111;color:#fff;padding:12px 18px;border-radius:0 0 10px 0;font-weight:700}
 .skip-link:focus-visible{left:0;outline:3px solid currentColor;outline-offset:-3px}
+
+/* ===== DESIGN REBUILD 16 Dec 2026 batch7d (Imad: more beautiful, not AI-made) ===== */
+.ad-slot{min-height:0!important;margin:22px auto;text-align:center;max-width:100%}
+.ad-slot:empty{display:none}
+.ad-label{display:none!important}
+.ad-slot.filled .ad-label{display:block!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:center;margin-bottom:6px}
+.ad-slot .ad-body{display:flex;justify-content:center;overflow-x:auto}
+@media (max-width:760px){.ad-slot.leader-slot{display:none!important}.ad-slot iframe,.ad-slot img{max-width:100%}}
+.eyebrow,.kicker{text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;font-weight:600}
+.site-head{box-shadow:none!important}
+.head-in{padding-top:10px!important;padding-bottom:10px!important;flex-wrap:nowrap!important}
+.site-head nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-head nav::-webkit-scrollbar{display:none}
+.site-head nav a{white-space:nowrap;padding:7px 8px!important;font-size:.95rem!important}
+.head-in{gap:14px!important}
+.hero{padding-top:30px!important;padding-bottom:18px!important}
+h1{font-size:clamp(2rem,4.6vw,3.15rem)!important;line-height:1.08!important;letter-spacing:-.02em}
+h1 span{color:inherit!important;background:none!important}
+.lede{font-size:1.08rem!important;max-width:42em}
+.card,.step,.sister-card{box-shadow:none!important}
+.btn{box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Identity: letter tiles on a deep-green board. Dictionary serif for
+   headings, wooden tiles carry the colour, white canvas for the tool. */
+:root{--brand:#1e5c14;--accent:#1e5c14;--brand-deep:#123d0a;--accent-dark:#123d0a;--ink:#17210f}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+.hero-band{background:#16400d!important;border-radius:0 0 18px 18px;padding:34px 30px 26px!important;color:#fff}
+.hero-band .lede{color:#e6f0dc!important}
+.hero-band h1{color:#fff}
+.tiles{display:flex;gap:7px;margin-top:18px}
+.tile-lg{background:#f7e8bd!important;color:#2b1d05!important;border-radius:7px;box-shadow:0 4px 0 #b98f3e!important;
+ font-family:Georgia,serif;font-weight:700;transform:rotate(-1.2deg)}
+.tile-lg:nth-child(even){transform:rotate(1.4deg) translateY(3px)}
+.tool-shell{border:2px solid #16400d!important;border-radius:14px;box-shadow:0 6px 0 #16400d!important;margin-top:20px}
+.tabs .tab{border-radius:8px 8px 0 0;font-weight:700}
+.tabs .tab.active{background:#16400d!important;color:#fff!important}
+input[data-letters]{font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:1.5rem!important;
+ letter-spacing:.18em;text-transform:uppercase;background:#fffdf4!important;border:2px solid #b98f3e!important;border-radius:10px;padding:14px!important}
+.btn{background:#1e5c14!important;color:#fff!important;border-radius:9px;box-shadow:0 3px 0 #123d0a!important;font-weight:700}
+.btn.ghost{background:#fff!important;color:#16400d!important;border:2px solid #16400d;box-shadow:none!important}
+.card,.step{border:1.5px solid #cfdcbf!important;border-radius:10px;background:#fff}
+.stat .num{font-family:Georgia,serif;color:#16400d}
+
+@media (max-width:640px){.tiles{flex-wrap:nowrap}.tile-lg{flex:1;text-align:center}input[data-letters]{font-size:1.1rem!important;letter-spacing:.08em}.hero-band{padding:26px 20px 20px!important}}
+.head-in{max-width:1240px!important}

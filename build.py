@@ -83,7 +83,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16d">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
@@ -207,7 +207,7 @@ def foot():
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/solver.js" defer></script>
 <script src="/assets/js/extras.js" defer></script>
 </body>
@@ -486,7 +486,6 @@ PAGES["index.html"] = page(
     f"Free word solver and word unscrambler with a {COUNT_FMT}-word dictionary: unscramble letters, find Scrabble words with true scores, solve anagrams and Wordle — instantly, no sign-up.",
     "/", f"""
 <section class="hero hero-band">
-  <p class="eyebrow on-deep">Free · No sign-up · Works offline</p>
   <h1>Word Solver: every <span>word</span> your letters can make.</h1>
   <p class="lede">One fast page, four tools, {COUNT_FMT} words. Type your rack and the answers appear
   instantly — longest first, with Scrabble and Words With Friends scores on every word. No page
@@ -496,7 +495,7 @@ PAGES["index.html"] = page(
 <div class="tool-shell" id="solve">
 {tools_block()}
 </div>
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section class="proof-sec">
   <div class="proof">
     <div class="stat"><span class="num">{COUNT_FMT}</span><span class="lbl">words in the dictionary</span></div>
@@ -507,7 +506,8 @@ PAGES["index.html"] = page(
 </section>
 <section class="sec">
   <p class="eyebrow">Pick your tool</p>
-  <h2>Which word solver do you need?</h2>
+  <div class="ad-slot leader-slot" data-slot="page-top"></div>
+<h2>Which word solver do you need?</h2>
   <div class="cards">
     <a class="card" href="/unscrambler/"><span class="card-title">Word Unscrambler</span><span class="card-ex">Have a jumble of letters? Unscramble them into every word they can make, longest first, with scores and blank-tile support.</span><span class="card-go">Unscramble letters →</span></a>
     <a class="card" href="/scrabble-word-finder/"><span class="card-title">Scrabble Word Finder</span><span class="card-ex">Playing Scrabble? Enter your rack and get every playable word with true Scrabble scores — Board mode adds premium squares and the 50-point bingo.</span><span class="card-go">Find Scrabble words →</span></a>
@@ -530,7 +530,8 @@ PAGES["index.html"] = page(
 </section>
 <section class="sec band-tint">
   <p class="eyebrow">Why Word Solver</p>
-  <h2>Why players switch to this one.</h2>
+  <div class="ad-slot" data-slot="results-after"></div>
+<h2>Why players switch to this one.</h2>
   <div class="steps">
     <div class="step"><strong>Instant, not submitted</strong>Other unscramblers reload the page on every search. Here the dictionary lives in your browser, so results update with every letter you type.</div>
     <div class="step"><strong>Blanks done honestly</strong>Type ? for a blank tile. Words that spend your blank are found — and the letter it covers scores 0, so the score you see is the score you get.</div>
