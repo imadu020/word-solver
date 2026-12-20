@@ -44,7 +44,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 
 <section class="hero">
   <p class="kicker">Wordle Guide</p>
@@ -54,6 +53,7 @@
   familiar favourite close behind. Every famous opener below was played against every five-letter word in
   this site's dictionary — same method, same list, no borrowed numbers.</p>
 </section>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>Pick your opener</h2>
   <p><label>Starting word <select id="opener"><option value="tares">TARES</option><option value="rates">RATES</option><option value="tales">TALES</option><option value="raise">RAISE</option><option value="arise">ARISE</option><option value="stare">STARE</option><option value="slate">SLATE</option><option value="later">LATER</option><option value="irate">IRATE</option><option value="alert">ALERT</option><option value="crane">CRANE</option><option value="trace">TRACE</option><option value="adieu">ADIEU</option><option value="audio">AUDIO</option></select></label>
@@ -97,7 +97,6 @@ try{var s=localStorage.getItem('ws-opener');if(s&&DATA[s])sel.value=s}catch(e){}
 sel.addEventListener('change',show);show();
 document.getElementById('copy-opener').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(sel.value.toUpperCase())});
 </script><section><h2>Related pages</h2><ul class="notes"><li><a href="/scrabble-word-finder/">Scrabble Word Finder</a></li><li><a href="/words-with-friends-helper/">Words With Friends Helper</a></li><li><a href="/word-checker/">Word Checker</a></li><li><a href="/crossword-solver/">Crossword Solver</a></li><li><a href="/q-words-without-u/">Q Words Without U</a></li></ul></section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters">
   <h2>Related sites</h2>
@@ -108,7 +107,7 @@ document.getElementById('copy-opener').addEventListener('click',function(){if(na
   <div class="site-foot-in">
   <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>

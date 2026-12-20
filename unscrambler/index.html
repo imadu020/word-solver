@@ -44,7 +44,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 
 <section class="hero">
   <p class="kicker">Word Unscrambler</p>
@@ -55,21 +54,21 @@
 <div class="tool" data-tool data-mode="unscramble" data-default-game="scrabble">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Your letters
-      <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. tcaer? (use ? for a blank tile)">
+      <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. tcaer? (use ? for a blank tile)" aria-label="Your letters">
     </label>
     <div class="tool-row"><label class="fld fld-inline">Scoring
-  <select data-game>
+  <select data-game aria-label="Scoring game">
     <option value="scrabble" selected>Scrabble</option>
     <option value="wwf">Words With Friends</option>
   </select>
 </label></div>
     <div class="filters">
-<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
-<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
-<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
-<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
+<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca" aria-label="Starts with"></label>
+<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing" aria-label="Ends with"></label>
+<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu" aria-label="Contains"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter" aria-label="Pattern"></label>
 <label class="fld">Length
-  <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
+  <select data-lenfilter aria-label="Word length filter"><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
 </label>
 </div>
     
@@ -81,7 +80,8 @@
     <div data-results class="results"></div>
   </form>
 </div>
-<div class="ad-slot" data-slot="results-after"></div>
+<p class="dict-note" style="max-width:760px;margin:14px auto;padding:10px 14px;border:1px solid #c9d6c0;border-radius:10px;background:#f4f8f0;font-size:.95rem;line-height:1.5"><strong>Dictionary:</strong> 181,319 words (2–15 letters) built from ENABLE1 (public domain) plus attested extras from Webster&rsquo;s 2nd-edition list and GCIDE. It is <strong>not</strong> the official Scrabble (NWL/CSW) or Words With Friends word list, so a word found here is not guaranteed valid in those games — for a tournament ruling, the official list of your game is final.</p>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How to get the most from the unscrambler</h2>
   <div class="steps">
@@ -109,7 +109,6 @@
   with scores, anagrams and hooks. And the <a href="/how-to-unscramble-words/">unscrambling guide</a>
   teaches the method the tool automates.</p></section>
 <section><h2>Common questions</h2><h3>How many words can Word Solver find?</h3><p>The dictionary holds 181,319 words (2 to 15 letters). It is the complete ENABLE word-game dictionary plus every extra word from two classic public-domain dictionaries that is actually attested in modern text — we trimmed the never-used tail instead of padding the count.</p><h3>Is QI a valid word?</h3><p>Yes. QI (the circulating life energy in Chinese philosophy, pronounced 'chee') is valid in both major word-game lists, and its plural QIS is too. Words like QI, QAT, ZA, JO and ZO are exactly why the 2-letter list on this site is curated by hand — older dictionaries miss them.</p><h3>What does the ? mean when I type my letters?</h3><p>A blank tile. Type ? for each blank you hold (most games give you two). Words that need the blank are still found, and the letter the blank stands for scores 0 — the score shown already accounts for that.</p><h3>Is this the official Scrabble dictionary?</h3><p>No — and be suspicious of any site that claims otherwise: the official lists (NASPA's NWL and Collins' CSW) belong to their publishers and cannot legally be redistributed. Word Solver's dictionary is built from public-domain sources (ENABLE, Webster's 2nd-edition list and GCIDE) and covers the standard game vocabulary, including the famous short words. For a tournament ruling, the official list of your game is the final word.</p><h3>How do I unscramble letters with a blank tile?</h3><p>Type ? for each blank you hold, mixed in with your letters — for example tcaer? . The word unscrambler finds every word the blank can complete, and the letter it stands for scores 0, so the score shown is the score you would actually get.</p><h3>Can a word unscrambler find shorter words too?</h3><p>Yes — that is the difference from an anagram solver. From the letters tcaer it finds the five-letter words (cater, crate, react, trace) and every shorter word inside them, grouped longest first. Use the Length filter when you only want one size.</p></section><section><h2>Related pages</h2><ul class="notes"><li><a href="/anagram-solver/">Anagram Solver</a></li><li><a href="/wordle-helper/">Wordle Helper</a></li><li><a href="/best-wordle-starting-words/">Best Wordle Starting Words</a></li><li><a href="/scrabble-word-finder/">Scrabble Word Finder</a></li><li><a href="/words-with-friends-helper/">Words With Friends Helper</a></li></ul></section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters">
   <h2>Related sites</h2>
@@ -120,7 +119,7 @@
   <div class="site-foot-in">
   <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>

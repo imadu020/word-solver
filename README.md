@@ -17,15 +17,8 @@ with every letter, letter-score tables).
   wildcards with honest blank scoring, anagram exactness, filters, Wordle
   pattern/include/exclude, QI/ZA presence, big-rack speed ~47 ms).
 - Build: `python3 build.py` → static pages + sitemap.xml + robots.txt.
-- Ads: fleet Adsterra slot pattern (page-top 728×90, page-bottom 300×250 +
-  Native, in-content 300×250 `results-after` below the tool/results area on
-  the homepage and all four tool pages, `page-mid` on daily challenge + my
-  lists, labelled footer Smartlink). Slots are empty placeholders until
-  this site's own invoke keys are pasted into `assets/js/ads.js` during the
-  launch chain (CHAIN_OWED step 7). The My Lists .txt export calls
-  `noteGenuineDownload()` — inert until the real Smartlink URL is pasted
-  into the single `ADS_CONFIG.smartlink` constant. Verify:
-  `node tests/ads.test.mjs` (after a build). **No popunder, no social bar — ever.**
+- Ads: exactly ONE Native banner per page near the tool/result (Imad order 20 Dec 2026; Native placement 32774504 key preserved in `assets/js/ads.js`). No leader/box banners, no Smartlink, no popunder, no social bar. Verify: `node tests/ads.test.mjs`.
+
 - Assumed production URL: https://word-solver-94j.pages.dev (confirm at Pages
   creation; if the project name differs, update `BASE` in build.py and rebuild).
 - IndexNow key: `053a125ad3d3fe4853c3c191e4d9b3ab` (key file at repo root).

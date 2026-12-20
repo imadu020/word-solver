@@ -44,7 +44,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 
 <section class="hero">
   <p class="kicker">Words With Friends Helper</p>
@@ -56,21 +55,21 @@
 <div class="tool" data-tool data-mode="unscramble" data-default-game="wwf">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Your tiles
-      <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. friends? (use ? for a blank tile)">
+      <input type="text" data-letters maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. friends? (use ? for a blank tile)" aria-label="Your letters">
     </label>
     <div class="tool-row"><label class="fld fld-inline">Scoring
-  <select data-game>
+  <select data-game aria-label="Scoring game">
     <option value="scrabble">Scrabble</option>
     <option value="wwf" selected>Words With Friends</option>
   </select>
 </label></div>
     <div class="filters">
-<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
-<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
-<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
-<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
+<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca" aria-label="Starts with"></label>
+<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing" aria-label="Ends with"></label>
+<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu" aria-label="Contains"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter" aria-label="Pattern"></label>
 <label class="fld">Length
-  <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
+  <select data-lenfilter aria-label="Word length filter"><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
 </label>
 </div>
     
@@ -82,7 +81,7 @@
     <div data-results class="results"></div>
   </form>
 </div>
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>A worked tray: FRIENDS</h2>
   <p>The tray F-R-I-E-N-D-S makes <strong>187 words</strong> in this dictionary, including four
@@ -98,7 +97,6 @@
   <p class="small">Words With Friends is a trademark of Zynga. This is an independent helper, not affiliated with Zynga.</p>
 </section>
 <section><h2>Common questions</h2><h3>Is this a Words With Friends cheat?</h3><p>People search for a 'cheat', but there are no cheat codes for the game — this is a word finder: you type your own tiles and it lists the words they can make, scored with Words With Friends values. Whether outside help is fair is between you and the person you are playing; many players use a finder to learn, or agree on it before the game.</p><h3>Does the score include the 35-point bonus?</h3><p>No. The score on each word is its tile value only, with blank-covered letters scoring 0. Playing all seven tiles adds the game's 35-point bonus on top, and board premium squares multiply further — the finder shows the honest base so you can add what your board gives you.</p><h3>How do blank tiles work here?</h3><p>Type ? for each blank. Every word the blank can complete is found, and the letter it stands for scores 0, exactly as in the game.</p><h3>Is this the official Words With Friends dictionary?</h3><p>No. The dictionary is built from public-domain word lists (see the About page) and covers the standard vocabulary, but Zynga's own list is theirs and changes over time. If the game rejects a word, the game is right.</p></section><section><h2>Related pages</h2><ul class="notes"><li><a href="/word-checker/">Word Checker</a></li><li><a href="/crossword-solver/">Crossword Solver</a></li><li><a href="/q-words-without-u/">Q Words Without U</a></li><li><a href="/how-to-unscramble-words/">How to Unscramble Words</a></li><li><a href="/scrabble-letter-scores/">Scrabble & Words With Friends Letter Scores</a></li></ul></section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters">
   <h2>Related sites</h2>
@@ -109,7 +107,7 @@
   <div class="site-foot-in">
   <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>

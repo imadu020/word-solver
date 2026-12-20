@@ -44,7 +44,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 
 <section class="hero">
   <p class="kicker">Wordle Helper</p>
@@ -57,16 +56,16 @@
     <p class="fld-label">Green letters — the pattern you know (leave unknown boxes empty)</p>
     <div class="wordle-boxes"><input type="text" data-pos maxlength="1" autocomplete="off" autocapitalize="characters" aria-label="Letter 1"><input type="text" data-pos maxlength="1" autocomplete="off" autocapitalize="characters" aria-label="Letter 2"><input type="text" data-pos maxlength="1" autocomplete="off" autocapitalize="characters" aria-label="Letter 3"><input type="text" data-pos maxlength="1" autocomplete="off" autocapitalize="characters" aria-label="Letter 4"><input type="text" data-pos maxlength="1" autocomplete="off" autocapitalize="characters" aria-label="Letter 5"></div>
     <div class="filters">
-      <label class="fld">Must contain (yellow letters) <input type="text" data-include maxlength="5" autocomplete="off" placeholder="e.g. ar"></label>
-      <label class="fld">Not in the word (grey letters) <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe"></label>
+      <label class="fld">Must contain (yellow letters) <input type="text" data-include maxlength="5" autocomplete="off" placeholder="e.g. ar" aria-label="Letters that must be included"></label>
+      <label class="fld">Not in the word (grey letters) <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe" aria-label="Letters to exclude"></label>
     </div>
     <div class="filters">
-<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca"></label>
-<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing"></label>
-<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu"></label>
-<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter"></label>
+<label class="fld">Starts with <input type="text" data-starts maxlength="10" autocomplete="off" placeholder="e.g. ca" aria-label="Starts with"></label>
+<label class="fld">Ends with <input type="text" data-ends maxlength="10" autocomplete="off" placeholder="e.g. ing" aria-label="Ends with"></label>
+<label class="fld">Contains <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. qu" aria-label="Contains"></label>
+<label class="fld">Pattern <input type="text" data-pattern maxlength="15" autocomplete="off" placeholder="e.g. c.t — dot is any letter" aria-label="Pattern"></label>
 <label class="fld">Length
-  <select data-lenfilter><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
+  <select data-lenfilter aria-label="Word length filter"><option value="any" selected>Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select>
 </label>
 </div>
     <p class="tool-hint">Candidates update as you type. A letter you mark green or yellow is never treated as grey — exactly how Wordle feedback works. The extra filters below narrow the same candidate list further.</p>
@@ -76,7 +75,7 @@
     <div data-results class="results"></div>
   </form>
 </div>
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How to use it</h2>
   <div class="steps">
@@ -88,7 +87,6 @@
   <p>Choosing an opener first? See <a href="/best-wordle-starting-words/">best Wordle starting words</a> — famous first guesses tested against this site's five-letter list.</p>
   <p class="small">Wordle is a trademark of The New York Times. This helper is an independent tool and is not affiliated with the NYT.</p>
 </section><section><h2>Related pages</h2><ul class="notes"><li><a href="/best-wordle-starting-words/">Best Wordle Starting Words</a></li><li><a href="/scrabble-word-finder/">Scrabble Word Finder</a></li><li><a href="/words-with-friends-helper/">Words With Friends Helper</a></li><li><a href="/word-checker/">Word Checker</a></li><li><a href="/crossword-solver/">Crossword Solver</a></li></ul></section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters">
   <h2>Related sites</h2>
@@ -99,7 +97,7 @@
   <div class="site-foot-in">
   <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>

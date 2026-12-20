@@ -96,7 +96,6 @@ def head(title, desc, path, ld_extra="", noindex=False):
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 
@@ -197,17 +196,17 @@ def directory():
 def foot():
     # Smartlink (Adsterra website 6268044, placement 32774507): the labelled
     # "Sponsored" footer link (fleet pattern — see assets/js/ads.js config).
-    return f"""<div class="ad-slot" data-slot="page-bottom"></div>
+    return f"""
 </main>
 {sisters()}
 <footer class="site-foot">
   <div class="site-foot-in">
   <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked {CHECKED}.</p>
   <p class="foot-note">{DISCLAIMER}</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js?v=ads16d" defer></script>
+<script src="/assets/js/ads.js?v=native20dec" defer></script>
 <script src="/assets/js/solver.js" defer></script>
 <script src="/assets/js/extras.js" defer></script>
 </body>
@@ -536,8 +535,7 @@ inp.addEventListener('keydown',function(e){{var links=res.querySelectorAll('a');
 </section>
 <section class="sec">
   <p class="eyebrow">Pick your tool</p>
-  <div class="ad-slot leader-slot" data-slot="page-top"></div>
-<h2>Which word solver do you need?</h2>
+  <h2>Which word solver do you need?</h2>
   <div class="cards">
     <a class="card" href="/unscrambler/"><span class="card-title">Word Unscrambler</span><span class="card-ex">Have a jumble of letters? Unscramble them into every word they can make, longest first, with scores and blank-tile support.</span><span class="card-go">Unscramble letters →</span></a>
     <a class="card" href="/scrabble-word-finder/"><span class="card-title">Scrabble Word Finder</span><span class="card-ex">Playing Scrabble? Enter your rack and get every playable word with true Scrabble scores — Board mode adds premium squares and the 50-point bingo.</span><span class="card-go">Find Scrabble words →</span></a>
@@ -560,7 +558,7 @@ inp.addEventListener('keydown',function(e){{var links=res.querySelectorAll('a');
 </section>
 <section class="sec band-tint">
   <p class="eyebrow">Why Word Solver</p>
-  <div class="ad-slot" data-slot="results-after"></div>
+  <div class="ad-slot" data-slot="native"></div>
 <h2>Why players switch to this one.</h2>
   <div class="steps">
     <div class="step"><strong>Instant, not submitted</strong>Other unscramblers reload the page on every search. Here the dictionary lives in your browser, so results update with every letter you type.</div>
@@ -623,7 +621,7 @@ PAGES["unscrambler/index.html"] = page(
   Use <strong>?</strong> for blank tiles; letters a blank covers score 0, exactly as they should.</p>
 </section>
 {PANELS["unscramble"]}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How to get the most from the unscrambler</h2>
   <div class="steps">
@@ -665,7 +663,7 @@ PAGES["anagram-solver/index.html"] = page(
   and it splits your letters into a pair instead — the classic dormitory → dirty room trick.</p>
 </section>
 {PANELS["anagram"]}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>Unscrambler vs anagram solver — what's the difference?</h2>
   <p>An <a href="/unscrambler/">unscrambler</a> finds every word hiding in your letters, including
@@ -687,7 +685,7 @@ PAGES["wordle-helper/index.html"] = page(
   candidate list shrink — from {len(BY_LEN[5]):,} five-letter words to the handful that still fit.</p>
 </section>
 {PANELS["wordle"]}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How to use it</h2>
   <div class="steps">
@@ -823,7 +821,7 @@ PAGES["scrabble-word-finder/index.html"] = page(
   filters to find the hooks that turn a good rack into a bingo.</p>
 </section>
 {PANELS["scrabble"]}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How to use this Scrabble word finder</h2>
   <div class="steps">
@@ -913,7 +911,7 @@ PAGES["words-with-friends-helper/index.html"] = page(
                "Every word your tiles can make, grouped longest first, scored with Words With Friends values. "
                "Use Starts with / Ends with / Contains to hook onto a letter already on the board — include that board letter in your tiles too.",
                with_len=True, game="wwf")}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>A worked tray: FRIENDS</h2>
   <p>The tray F-R-I-E-N-D-S makes <strong>{len(_wwf_example)} words</strong> in this dictionary, including four
@@ -961,7 +959,7 @@ PAGES["word-checker/index.html"] = page(
   QI argument takes about a second.</p>
 </section>
 {checker_panel()}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>Try the famous ones</h2>
   <p><a href="/word-checker/?letters=qi">QI</a> (11 points, and QIS behind it),
@@ -1004,7 +1002,7 @@ PAGES["crossword-solver/index.html"] = page(
   for each unknown square — and every dictionary word that fits appears instantly, best score first.</p>
 </section>
 {crossword_panel()}
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>A worked pattern: .A..E</h2>
   <p>Five letters, A second, E last: <strong>{len(_cross_example)} words</strong> fit, from everyday
@@ -1326,7 +1324,7 @@ PAGES["daily-challenge/index.html"] = page(
   <p><button class="btn ghost" type="button" data-daily-reveal>Give up — show the answers</button></p>
   <div data-daily-answers></div>
 </div>
-<div class="ad-slot" data-slot="page-mid"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How it works</h2>
   <div class="steps">
@@ -1359,7 +1357,7 @@ PAGES["my-lists/index.html"] = page(
   <p class="small" data-lists-note></p>
   <div data-lists-container></div>
 </div>
-<div class="ad-slot" data-slot="page-mid"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>How saving works</h2>
   <div class="steps">
@@ -1433,8 +1431,7 @@ def build():
                 f'<li><a href="/{_pp.replace("index.html", "")}">{_titles[_pp].split(" — ")[0].split(" | ")[0]}</a></li>'
                 for _pp in _picks)
             _block = f'<section><h2>Related pages</h2><ul class="notes">{_links}</ul></section>\n'
-            html = html.replace('<div class="ad-slot" data-slot="page-bottom"></div>',
-                                _block + '<div class="ad-slot" data-slot="page-bottom"></div>', 1)
+            html = html.replace('</main>', _block + '</main>', 1)
         path = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:

@@ -44,7 +44,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 
 <section class="hero">
   <p class="kicker">Crossword Solver</p>
@@ -55,17 +54,17 @@
 <div class="tool" data-tool data-mode="crossword">
   <form class="tool-form" autocomplete="off">
     <label class="fld fld-big">Pattern — known letters in place
-      <input type="text" data-pattern-input maxlength="15" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. .a..e  (dot or ? = unknown square)">
+      <input type="text" data-pattern-input maxlength="15" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. .a..e  (dot or ? = unknown square)" aria-label="Pattern">
     </label>
     <div class="tool-row"><label class="fld fld-inline">Scoring
-  <select data-game>
+  <select data-game aria-label="Scoring game">
     <option value="scrabble" selected>Scrabble</option>
     <option value="wwf">Words With Friends</option>
   </select>
 </label></div>
     <div class="filters">
-      <label class="fld">Must also contain <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. r"></label>
-      <label class="fld">Must not contain <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe"></label>
+      <label class="fld">Must also contain <input type="text" data-contains maxlength="10" autocomplete="off" placeholder="e.g. r" aria-label="Contains"></label>
+      <label class="fld">Must not contain <input type="text" data-exclude maxlength="20" autocomplete="off" placeholder="e.g. stoe" aria-label="Letters to exclude"></label>
     </div>
     <p class="tool-hint">Type the answer's shape exactly as the grid gives it: a letter where you know it,
     a dot (or ?) where you don't. Every dictionary word that fits appears, best score first.</p>
@@ -75,7 +74,7 @@
     <div data-results class="results"></div>
   </form>
 </div>
-<div class="ad-slot" data-slot="results-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section>
   <h2>A worked pattern: .A..E</h2>
   <p>Five letters, A second, E last: <strong>186 words</strong> fit, from everyday
@@ -85,7 +84,6 @@
   <div class="chips static"><span class="chip"><span class="chip-word">tazze</span><span class="chip-score">23</span></span><span class="chip"><span class="chip-word">hazle</span><span class="chip-score">17</span></span><span class="chip"><span class="chip-word">baize</span><span class="chip-score">16</span></span><span class="chip"><span class="chip-word">jakie</span><span class="chip-score">16</span></span><span class="chip"><span class="chip-word">jambe</span><span class="chip-score">16</span></span><span class="chip"><span class="chip-word">maize</span><span class="chip-score">16</span></span><span class="chip"><span class="chip-word">gauze</span><span class="chip-score">15</span></span><span class="chip"><span class="chip-word">zande</span><span class="chip-score">15</span></span><span class="chip"><span class="chip-word">jaime</span><span class="chip-score">14</span></span><span class="chip"><span class="chip-word">jamie</span><span class="chip-score">14</span></span><span class="chip"><span class="chip-word">razee</span><span class="chip-score">14</span></span><span class="chip"><span class="chip-word">wacke</span><span class="chip-score">14</span></span><span class="chip"><span class="chip-word">zaire</span><span class="chip-score">14</span></span><span class="chip"><span class="chip-word">zante</span><span class="chip-score">14</span></span><span class="chip"><span class="chip-word">hache</span><span class="chip-score">13</span></span><span class="chip"><span class="chip-word">vache</span><span class="chip-score">13</span></span><span class="chip"><span class="chip-word">bache</span><span class="chip-score">12</span></span><span class="chip"><span class="chip-word">cache</span><span class="chip-score">12</span></span></div>
 </section>
 <section><h2>Common questions</h2><h3>How do I type a crossword pattern?</h3><p>One character per square: the letter where you know it, a dot or question mark where you don't. A five-letter answer with A second and E last is .a..e. Results update as you type.</p><h3>Can I narrow it further?</h3><p>Yes. 'Must also contain' forces letters into every result and 'Must not contain' bans letters you have already ruled out from crossing answers. Combined with the pattern, most grids collapse to a handful of candidates.</p><h3>How is this different from the unscrambler?</h3><p>The unscrambler starts from tiles you hold and finds words they can spell. The crossword solver starts from the grid — known letters in known places — and finds words that fit, whatever tiles that takes. Use the one that matches what you know.</p><h3>Why is a word I expected missing?</h3><p>The dictionary holds 181,319 words from public-domain lists; very new coinages, proper names and multi-word answers are not in it. If your grid wants a name or a phrase, no word list will save you — the crossing clues will.</p></section><section><h2>Related pages</h2><ul class="notes"><li><a href="/q-words-without-u/">Q Words Without U</a></li><li><a href="/how-to-unscramble-words/">How to Unscramble Words</a></li><li><a href="/scrabble-letter-scores/">Scrabble & Words With Friends Letter Scores</a></li><li><a href="/2-letter-words/">2-Letter Words</a></li><li><a href="/words-by-length/">Words by Length</a></li></ul></section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <section class="sisters">
   <h2>Related sites</h2>
@@ -96,7 +94,7 @@
   <div class="site-foot-in">
   <p><strong>Word Solver</strong> — every word your letters can make, found instantly in your browser. Dictionary checked 11 December 2026.</p>
   <p class="foot-note">Word Solver is a free word-game helper. Its dictionary is built from public-domain word lists (see the About page) and covers the standard word-game vocabulary, but it is not the official dictionary of any game — tournament rulings always follow the official list of the game you are playing.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/98104d3697a93da58edca17336293a6f" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
